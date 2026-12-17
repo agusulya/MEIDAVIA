@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Resep Warisan Daerahku — Bahasa Indonesia Kelas 4 SD</title>
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-paper: #FAF2E1;
+      --bg-paper-deep: #F3E4C6;
+      --turmeric-light: #FFF3C4;
+      --turmeric: #F4C44E;
+      --turmeric-dark: #D69B1E;
+      --terracotta-light: #FDE4DA;
+      --terracotta: #EE835D;
+      --terracotta-dark: #D45D35;
+      --pandan-light: #E2F4EA;
+      --pandan: #8FD1AE;
+      --pandan-dark: #3B8C63;
+      --cocoa: #4A3222;
+      --cocoa-soft: #755844;
+      --white: #FFFFFF;
+      --danger-light: #FFE3E3;
+      --danger: #E05252;
+      --shadow-soft: 0 10px 26px rgba(92, 60, 32, 0.10);
+      --shadow-card: 0 6px 0 rgba(196, 159, 108, 0.35);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font-display: 'Arial Rounded MT Bold', ui-rounded, 'Trebuchet MS', 'Segoe UI', sans-serif;
+      --font-body: ui-rounded, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--cocoa);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(244, 196, 78, 0.22) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(143, 209, 174, 0.24) 0%, transparent 30%),
+        radial-gradient(circle at 80% 85%, rgba(238, 131, 93, 0.18) 0%, transparent 34%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 34px,
+          rgba(214, 179, 128, 0.08) 34px,
+          rgba(214, 179, 128, 0.08) 35px
+        );
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 36px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 247, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--bg-paper-deep);
+      padding: 10px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--cocoa);
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--turmeric), var(--terracotta));
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 3px 0 rgba(180, 90, 50, 0.28);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-info {
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-icon {
+      appearance: none;
+      border: 2px solid var(--bg-paper-deep);
+      background: var(--white);
+      color: var(--cocoa);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      transform: translateY(-2px);
+      background: var(--turmeric-light);
+      border-color: var(--turmeric);
+    }
+
+    .btn-icon.muted {
+      background: var(--terracotta-light);
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    /* Main Container */
+    .app-container {
+      max-width: 980px;
+      margin: 22px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.36s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.42s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .pop-in {
+      animation: popIn 0.3s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 18px;
+      padding: 13px 24px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #F69773, var(--terracotta-dark));
+      color: var(--white);
+      box-shadow: 0 5px 0 #AD421E;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #AD421E;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(180deg, #FFE07D, var(--turmeric));
+      color: var(--cocoa);
+      box-shadow: 0 5px 0 #C78E18;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #C78E18;
+    }
+
+    .btn-pandan {
+      background: linear-gradient(180deg, #74C69D, var(--pandan-dark));
+      color: var(--white);
+      box-shadow: 0 5px 0 #286646;
+    }
+
+    .btn-pandan:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #286646;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--cocoa);
+      border: 3px solid var(--bg-paper-deep);
+      box-shadow: 0 4px 0 var(--bg-paper-deep);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-paper);
+      transform: translateY(-2px);
+    }
+
+    /* Card Surface */
+    .recipe-card {
+      background: var(--white);
+      border: 3px solid var(--bg-paper-deep);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 28px;
+      position: relative;
+    }
+
+    /* WELCOME SCREEN */
+    .welcome-card {
+      text-align: center;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF7E4 100%);
+      padding: 36px 26px 40px;
+      overflow: hidden;
+    }
+
+    .welcome-tag {
+      display: inline-block;
+      background: var(--pandan-light);
+      color: var(--pandan-dark);
+      border: 2px solid var(--pandan);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .welcome-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      color: var(--cocoa);
+      margin-bottom: 10px;
+    }
+
+    .welcome-title span {
+      color: var(--terracotta-dark);
+    }
+
+    .welcome-subtitle {
+      font-size: 1.08rem;
+      color: var(--cocoa-soft);
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    .kuliner-showcase {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px auto 26px;
+      max-width: 700px;
+    }
+
+    .food-chip {
+      background: var(--white);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      box-shadow: 0 3px 0 rgba(196, 159, 108, 0.25);
+    }
+
+    .name-form {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 3px solid var(--turmeric);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .name-form label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--cocoa);
+    }
+
+    .input-name {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.1rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--cocoa);
+      border: 3px solid var(--bg-paper-deep);
+      border-radius: 16px;
+      background: var(--bg-cream);
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-name:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px rgba(238, 131, 93, 0.2);
+    }
+
+    .input-error {
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 8px;
+      min-height: 22px;
+    }
+
+    /* MENU UTAMA (PETA DAPUR NUSANTARA) */
+    .map-header {
+      background: linear-gradient(135deg, var(--turmeric-light), var(--terracotta-light));
+      border: 3px solid var(--turmeric);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .map-greeting h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      margin-bottom: 4px;
+    }
+
+    .map-greeting p {
+      color: var(--cocoa-soft);
+      font-size: 1rem;
+    }
+
+    .map-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 18px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 112px;
+    }
+
+    .stat-box .stat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--cocoa-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-box .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--terracotta-dark);
+    }
+
+    .progress-wrap {
+      background: var(--white);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 999px;
+      height: 16px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pandan), var(--turmeric), var(--terracotta));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .mission-card {
+      background: var(--white);
+      border: 3px solid var(--bg-paper-deep);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--terracotta);
+    }
+
+    .mission-card.completed {
+      border-color: var(--pandan);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF7 100%);
+    }
+
+    .mission-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mission-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.85rem;
+      flex-shrink: 0;
+    }
+
+    .m-bg-1 { background: var(--turmeric-light); border: 2px solid var(--turmeric); }
+    .m-bg-2 { background: var(--terracotta-light); border: 2px solid var(--terracotta); }
+    .m-bg-3 { background: var(--pandan-light); border: 2px solid var(--pandan); }
+    .m-bg-4 { background: #EFE6FF; border: 2px solid #C5A8F5; }
+    .m-bg-5 { background: var(--bg-paper); border: 2px solid #D9BC8C; }
+
+    .mission-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-paper);
+      color: var(--cocoa-soft);
+    }
+
+    .mission-card.completed .mission-badge {
+      background: var(--pandan-light);
+      color: var(--pandan-dark);
+    }
+
+    .mission-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .mission-card p {
+      font-size: 0.95rem;
+      color: var(--cocoa-soft);
+    }
+
+    .mission-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 2px dashed var(--bg-paper-deep);
+    }
+
+    .stars-display {
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+    }
+
+    .star-empty {
+      opacity: 0.28;
+      filter: grayscale(1);
+    }
+
+    .score-pill {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--cocoa-soft);
+    }
+
+    .map-bottom-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* MISSION PLAY SCREEN */
+    .mission-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .mission-title-area h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+    }
+
+    .mission-title-area p {
+      font-size: 0.96rem;
+      color: var(--cocoa-soft);
+    }
+
+    .question-progress {
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+    }
+
+    .instruction-box {
+      background: var(--bg-paper);
+      border-left: 6px solid var(--terracotta);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      animation: popIn 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: flex;
+    }
+
+    .feedback-box.correct {
+      background: var(--pandan-light);
+      border: 2px solid var(--pandan-dark);
+      color: #21593C;
+    }
+
+    .feedback-box.wrong {
+      background: var(--danger-light);
+      border: 2px solid var(--danger);
+      color: #8F2222;
+    }
+
+    .feedback-box.info {
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric-dark);
+      color: var(--cocoa);
+    }
+
+    .feedback-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.02rem;
+      flex: 1;
+    }
+
+    /* MISI 1: SUSUN KATA */
+    .word-answer-zone {
+      min-height: 92px;
+      background: var(--bg-cream);
+      border: 3px dashed var(--terracotta);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .word-answer-zone.drag-over {
+      background: var(--terracotta-light);
+      border-style: solid;
+    }
+
+    .zone-placeholder {
+      color: var(--cocoa-soft);
+      font-style: italic;
+      opacity: 0.78;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .word-bank-zone {
+      min-height: 80px;
+      background: var(--bg-paper);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .word-chip {
+      background: var(--white);
+      border: 2px solid var(--turmeric-dark);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      color: var(--cocoa);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 0 var(--turmeric);
+      transition: transform 0.14s ease, background-color 0.15s ease;
+    }
+
+    .word-chip:hover {
+      transform: translateY(-2px);
+      background: var(--turmeric-light);
+    }
+
+    .word-chip.in-answer {
+      background: var(--pandan-light);
+      border-color: var(--pandan-dark);
+      box-shadow: 0 4px 0 var(--pandan);
+    }
+
+    /* MISI 2: PUZZLE LANGKAH */
+    .recipe-header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .steps-puzzle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-puzzle-card {
+      background: var(--bg-cream);
+      border: 3px solid var(--bg-paper-deep);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: grab;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .step-puzzle-card:hover {
+      border-color: var(--terracotta);
+    }
+
+    .step-puzzle-card.dragging {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .step-puzzle-card.correct-step {
+      background: var(--pandan-light);
+      border-color: var(--pandan-dark);
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--terracotta);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      flex: 1;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .step-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .move-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid var(--bg-paper-deep);
+      background: var(--white);
+      color: var(--cocoa);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .move-btn:hover:not(:disabled) {
+      background: var(--turmeric-light);
+      border-color: var(--turmeric-dark);
+    }
+
+    .move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* MISI 3: MENCOCOKKAN */
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .match-col-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--cocoa-soft);
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-card {
+      appearance: none;
+      width: 100%;
+      min-height: 62px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 3px solid var(--bg-paper-deep);
+      background: var(--white);
+      color: var(--cocoa);
+      font-family: var(--font-body);
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 0 var(--bg-paper-deep);
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .match-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--turmeric-dark);
+      background: var(--turmeric-light);
+    }
+
+    .match-card.selected {
+      border-color: var(--terracotta-dark);
+      background: var(--terracotta-light);
+      box-shadow: 0 4px 0 var(--terracotta);
+      transform: scale(1.02);
+    }
+
+    .match-card.matched {
+      background: var(--pandan-light);
+      border-color: var(--pandan-dark);
+      color: #1F593B;
+      box-shadow: 0 4px 0 var(--pandan);
+      cursor: default;
+    }
+
+    /* MISI 4: PILIHAN GANDA VARIASI */
+    .mc-prompt-card {
+      background: var(--bg-cream);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .mc-type-tag {
+      display: inline-block;
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mc-question {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.4;
+    }
+
+    .mc-highlight-word {
+      display: inline-block;
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      border: 2px dashed var(--terracotta);
+      padding: 2px 12px;
+      border-radius: 12px;
+      margin: 4px 2px;
+    }
+
+    .mc-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .mc-option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 3px solid var(--bg-paper-deep);
+      background: var(--white);
+      color: var(--cocoa);
+      font-family: var(--font-body);
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 0 var(--bg-paper-deep);
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .mc-option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--terracotta);
+      background: var(--bg-paper);
+    }
+
+    .mc-option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric);
+      font-family: var(--font-display);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mc-option-btn.emoji-card {
+      flex-direction: column;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .emoji-bundle {
+      font-size: 2rem;
+      letter-spacing: 4px;
+      margin-bottom: 4px;
+    }
+
+    .mc-option-btn.correct {
+      background: var(--pandan-light);
+      border-color: var(--pandan-dark);
+      box-shadow: 0 4px 0 var(--pandan);
+    }
+
+    .mc-option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      box-shadow: 0 4px 0 #E59898;
+    }
+
+    /* MISI 5: BUKU RESEP NENEK (SOAL CERITA) */
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grandma-book {
+      background: #FFF9EC;
+      border: 3px solid #D9B77E;
+      border-radius: 20px;
+      padding: 20px 22px;
+      position: relative;
+      box-shadow: 6px 6px 0 rgba(217, 183, 126, 0.35);
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 31px,
+        rgba(217, 183, 126, 0.25) 31px,
+        rgba(217, 183, 126, 0.25) 32px
+      );
+    }
+
+    .book-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--terracotta);
+      color: var(--white);
+      font-family: var(--font-display);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .grandma-story-text {
+      font-size: 1.07rem;
+      line-height: 32px;
+      color: var(--cocoa);
+      font-weight: 600;
+    }
+
+    /* MISSION COMPLETE MODAL / PANEL */
+    .mission-summary {
+      text-align: center;
+      padding: 24px 14px;
+    }
+
+    .mission-summary h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-stars {
+      font-size: 2.6rem;
+      margin: 12px 0;
+    }
+
+    /* CERTIFICATE SCREEN */
+    .certificate-wrapper {
+      background: linear-gradient(135deg, #FFFDF5 0%, #FFF3D4 100%);
+      border: 8px double var(--turmeric-dark);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cert-seal {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--turmeric), var(--terracotta));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 2.6rem;
+      border: 4px solid var(--white);
+      box-shadow: 0 6px 16px rgba(212, 93, 53, 0.3);
+    }
+
+    .cert-subtitle {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--terracotta-dark);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .cert-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--cocoa);
+      margin-bottom: 14px;
+    }
+
+    .cert-student-name {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      color: var(--pandan-dark);
+      border-bottom: 4px dashed var(--turmeric-dark);
+      padding: 4px 26px 8px;
+      margin: 8px 0 14px;
+    }
+
+    .predikat-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pandan-light), var(--turmeric-light));
+      border: 3px solid var(--turmeric-dark);
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--cocoa);
+      margin: 12px 0 20px;
+    }
+
+    .cert-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      max-width: 780px;
+      margin: 18px auto 26px;
+    }
+
+    .cert-mini-box {
+      background: var(--white);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 16px;
+      padding: 10px;
+      font-size: 0.92rem;
+    }
+
+    .cert-mini-box strong {
+      display: block;
+      font-family: var(--font-display);
+      color: var(--terracotta-dark);
+      font-size: 1.15rem;
+      margin-top: 2px;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .story-layout {
+        grid-template-columns: 1fr;
+      }
+      .matching-grid {
+        grid-template-columns: 1fr;
+      }
+      .recipe-card {
+        padding: 20px 16px;
+      }
+      .certificate-wrapper {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">
+        <div class="brand-badge" aria-hidden="true">🍲</div>
+        <div>
+          <div>Resep Warisan Daerahku</div>
+          <div style="font-size: 0.78rem; color: var(--cocoa-soft); font-family: var(--font-body);">
+            Bahasa Indonesia • Kelas 4 SD
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill-info" id="header-score-pill" style="display: none;">
+          ⭐ Skor: <span id="header-total-score">0</span> / 500
+        </div>
+        <button type="button" class="btn-icon" id="btn-back-map" style="display: none;">
+          🗺️ Peta Dapur
+        </button>
+        <button type="button" class="btn-icon" id="btn-sound-toggle" aria-label="Suara Aktif">
+          🔊 Suara: Aktif
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- 1. WELCOME SCREEN -->
+    <section id="screen-welcome" class="screen active">
+      <div class="recipe-card welcome-card">
+        <div class="welcome-tag">🇮🇩 Media Pembelajaran Interaktif Bahasa Indonesia Kelas 4 SD</div>
+
+        <!-- Ilustrasi SVG Dapur Nusantara Ramah Anak -->
+        <div style="margin: 6px auto 14px; max-width: 170px;">
+          <svg viewBox="0 0 180 130" width="100%" aria-hidden="true">
+            <ellipse cx="90" cy="116" rx="68" ry="10" fill="#EAD7B7" />
+            <!-- Belanga / Panci -->
+            <path d="M40 62 Q40 110 90 110 Q140 110 140 62 Z" fill="#EE835D" stroke="#4A3222" stroke-width="4" />
+            <rect x="33" y="54" width="114" height="14" rx="7" fill="#F4C44E" stroke="#4A3222" stroke-width="4" />
+            <!-- Pegangan panci -->
+            <path d="M35 66 Q20 66 20 76 Q20 84 37 84" fill="none" stroke="#4A3222" stroke-width="4" stroke-linecap="round" />
+            <path d="M145 66 Q160 66 160 76 Q160 84 143 84" fill="none" stroke="#4A3222" stroke-width="4" stroke-linecap="round" />
+            <!-- Sendok kayu -->
+            <line x1="115" y1="22" x2="100" y2="54" stroke="#A66E38" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="118" cy="20" rx="9" ry="12" transform="rotate(24 118 20)" fill="#C98A4B" stroke="#4A3222" stroke-width="3" />
+            <!-- Daun pandan -->
+            <path d="M55 54 Q45 24 68 18 Q72 38 66 54 Z" fill="#8FD1AE" stroke="#3B8C63" stroke-width="3" />
+            <!-- Uap hangat -->
+            <path d="M74 42 Q68 32 75 22" fill="none" stroke="#F4C44E" stroke-width="4" stroke-linecap="round" />
+            <path d="M92 38 Q98 28 91 18" fill="none" stroke="#EE835D" stroke-width="4" stroke-linecap="round" />
+            <!-- Wajah ceria pada panci -->
+            <circle cx="74" cy="82" r="4" fill="#4A3222" />
+            <circle cx="106" cy="82" r="4" fill="#4A3222" />
+            <path d="M82 90 Q90 98 98 90" fill="none" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="welcome-title">
+          Petualangan <span>Resep Warisan Daerahku</span>
+        </h1>
+        <p class="welcome-subtitle">
+          Ayo berpetualang mengenal teks prosedur, kosakata memasak, dan kalimat efektif sambil menjelajahi kuliner lezat dari seluruh Nusantara!
+        </p>
+
+        <div class="kuliner-showcase">
+          <span class="food-chip">🥩 Rendang</span>
+          <span class="food-chip">🍲 Gudeg</span>
+          <span class="food-chip">🥣 Papeda</span>
+          <span class="food-chip">🍗 Ayam Betutu</span>
+          <span class="food-chip">🍜 Soto Banjar</span>
+          <span class="food-chip">🟢 Klepon</span>
+        </div>
+
+        <form class="name-form" id="welcome-form" novalidate>
+          <label for="student-name-input">Siapa nama Koki Cilik hari ini?</label>
+          <input
+            type="text"
+            id="student-name-input"
+            class="input-name"
+            placeholder="Ketik namamu di sini..."
+            maxlength="32"
+            autocomplete="off"
+          />
+          <div class="input-error" id="name-error"></div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px; font-size: 1.15rem;">
+            🍳 Mulai Bermain
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. MENU UTAMA (PETA DAPUR NUSANTARA) -->
+    <section id="screen-map" class="screen">
+      <div class="map-header">
+        <div class="map-greeting">
+          <h2>🗺️ Peta Dapur Nusantara</h2>
+          <p>Halo, <strong id="map-student-name">Koki Cilik</strong>! Pilih misi secara bebas atau selesaikan berurutan dari 1 hingga 5.</p>
+        </div>
+        <div class="map-stats">
+          <div class="stat-box">
+            <div class="stat-label">Misi Selesai</div>
+            <div class="stat-value"><span id="map-done-count">0</span> / 5</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Skor</div>
+            <div class="stat-value" id="map-total-score">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="Kemajuan Misi">
+        <div class="progress-fill" id="map-progress-fill"></div>
+      </div>
+
+      <div class="missions-grid" id="missions-grid"></div>
+
+      <div class="map-bottom-actions">
+        <button type="button" class="btn btn-pandan" id="btn-open-certificate">
+          🏆 Lihat Sertifikat Koki Cilik
+        </button>
+        <button type="button" class="btn btn-outline" id="btn-change-name">
+          ✏️ Ganti Nama Siswa
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. MISSION PLAY SCREEN -->
+    <section id="screen-mission" class="screen">
+      <div class="recipe-card">
+        <div class="mission-topbar">
+          <div class="mission-title-area">
+            <h2 id="play-mission-title">Misi</h2>
+            <p id="play-mission-subtitle">Deskripsi misi</p>
+          </div>
+          <div class="question-progress" id="play-question-counter">Soal 1 / 4</div>
+        </div>
+
+        <div class="instruction-box" id="play-instruction"></div>
+
+        <!-- Dynamic Game Area -->
+        <div id="game-stage"></div>
+
+        <!-- Immediate Feedback -->
+        <div class="feedback-box" id="feedback-box" role="status" aria-live="polite">
+          <div class="feedback-text" id="feedback-text"></div>
+          <div id="feedback-actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CERTIFICATE SCREEN -->
+    <section id="screen-certificate" class="screen">
+      <div class="certificate-wrapper">
+        <div class="cert-seal" id="cert-seal" aria-hidden="true">🏅</div>
+        <div class="cert-subtitle">Piagam Penghargaan Literasi Kuliner Nusantara</div>
+        <h2 class="cert-title">Sertifikat Koki Cilik</h2>
+        <p style="font-size: 1.05rem; color: var(--cocoa-soft);">Diberikan dengan bangga kepada:</p>
+
+        <div class="cert-student-name" id="cert-student-name">Nama Siswa</div>
+
+        <p style="font-size: 1.05rem; max-width: 620px; margin: 4px auto;">
+          Telah menyelesaikan petualangan <strong>Resep Warisan Daerahku</strong> dengan total perolehan skor:
+        </p>
+
+        <div style="font-family: var(--font-display); font-size: 2.3rem; color: var(--terracotta-dark); margin: 8px 0;">
+          <span id="cert-total-score">0</span> <span style="font-size: 1.2rem; color: var(--cocoa-soft);">/ 500 Poin</span>
+        </div>
+
+        <div class="predikat-badge" id="cert-predikat">Koki Pemula</div>
+
+        <div class="cert-breakdown" id="cert-breakdown"></div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-play-again">
+            🔄 Main Lagi
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-cert-to-map">
+            🗺️ Kembali ke Peta Dapur
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ==========================================================
+         1. WEB AUDIO API SYNTHESIZER (Tanpa File MP3 Eksternal)
+      ========================================================== */
+      class SoundFX {
+        constructor() {
+          this.ctx = null;
+          this.muted = false;
+        }
+
+        ensureContext() {
+          if (this.muted) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+
+        playTone(freq, startOffset, duration, type = 'sine', volume = 0.14, endFreq = null) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime + startOffset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+          }
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        }
+
+        playClick() {
+          this.playTone(540, 0, 0.07, 'triangle', 0.11, 700);
+        }
+
+        playCorrect() {
+          this.playTone(523.25, 0.0, 0.13, 'triangle', 0.15); // C5
+          this.playTone(659.25, 0.09, 0.14, 'triangle', 0.15); // E5
+          this.playTone(783.99, 0.18, 0.22, 'triangle', 0.16); // G5
+        }
+
+        playWrong() {
+          this.playTone(349.23, 0.0, 0.14, 'sine', 0.12); // F4
+          this.playTone(293.66, 0.12, 0.20, 'sine', 0.12); // D4
+        }
+
+        playFanfare() {
+          const notes = [
+            { f: 523.25, t: 0.0, d: 0.14 },  // C5
+            { f: 659.25, t: 0.11, d: 0.14 }, // E5
+            { f: 783.99, t: 0.22, d: 0.14 }, // G5
+            { f: 1046.5, t: 0.34, d: 0.38 }  // C6
+          ];
+          notes.forEach(n => this.playTone(n.f, n.t, n.d, 'triangle', 0.16));
+        }
+      }
+
+      const sfx = new SoundFX();
+
+      /* ==========================================================
+         2. CONFETTI ANIMATION (Canvas Ringan)
+      ========================================================== */
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function resizeConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeConfetti);
+      resizeConfetti();
+
+      function launchConfetti(durationMs = 3400) {
+        const colors = ['#F4C44E', '#EE835D', '#8FD1AE', '#3B8C63', '#D45D35', '#FFE07D'];
+        confettiPieces = Array.from({ length: 95 }, () => ({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 240,
+          w: 8 + Math.random() * 7,
+          h: 6 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.5 + Math.random() * 3.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.16,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        const endTime = performance.now() + durationMs;
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+        function tick(now) {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          const fading = now > endTime - 700;
+          confettiPieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            if (p.y > confettiCanvas.height + 20 && now < endTime - 700) {
+              p.y = -15;
+              p.x = Math.random() * confettiCanvas.width;
+            }
+            confettiCtx.save();
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.globalAlpha = fading ? Math.max(0, (endTime - now) / 700) : 0.92;
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+          });
+
+          if (now < endTime) {
+            confettiAnimId = requestAnimationFrame(tick);
+          } else {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiAnimId = null;
+          }
+        }
+        confettiAnimId = requestAnimationFrame(tick);
+      }
+
+      /* ==========================================================
+         3. KONTEN PEMBELAJARAN (5 MISI LENGKAP)
+      ========================================================== */
+      const MISSIONS_META = [
+        {
+          id: 1,
+          title: 'Misi 1: Susun Kata Resep',
+          shortTitle: 'Susun Kata',
+          icon: '🧩',
+          bgClass: 'm-bg-1',
+          desc: 'Susun kata acak menjadi kalimat perintah langkah resep yang padu dan efektif.'
+        },
+        {
+          id: 2,
+          title: 'Misi 2: Puzzle Langkah Resep',
+          shortTitle: 'Urutkan Langkah',
+          icon: '📜',
+          bgClass: 'm-bg-2',
+          desc: 'Urutkan 4 tahapan pembuatan kuliner Nusantara dari langkah ke-1 sampai ke-4.'
+        },
+        {
+          id: 3,
+          title: 'Misi 3: Cocokkan Kuliner',
+          shortTitle: 'Mencocokkan',
+          icon: '🗺️',
+          bgClass: 'm-bg-3',
+          desc: 'Pasangkan makanan tradisional dengan daerah asal dan bahan utamanya.'
+        },
+        {
+          id: 4,
+          title: 'Misi 4: Kuis Koki Cerdik',
+          shortTitle: 'Pilihan Ganda',
+          icon: '🥣',
+          bgClass: 'm-bg-4',
+          desc: 'Tebak kosakata kerja memasak, pilih bahan resep bergambar, dan perbaiki tanda baca.'
+        },
+        {
+          id: 5,
+          title: 'Misi 5: Buku Resep Nenek',
+          shortTitle: 'Soal Cerita',
+          icon: '📖',
+          bgClass: 'm-bg-5',
+          desc: 'Baca kisah memasak di Buku Resep Nenek dan jawab 3 pertanyaan pemahaman.'
+        }
+      ];
+
+      // Data Misi 1: Susun Kata (4 Soal)
+      const MISI_1_DATA = [
+        {
+          dish: '🍜 Bumbu Soto Banjar',
+          answer: 'Haluskan bawang merah dan bawang putih dengan ulekan.',
+          words: ['Haluskan', 'bawang', 'merah', 'dan', 'bawang', 'putih', 'dengan', 'ulekan.'],
+          tip: 'Kalimat perintah pada resep diawali kata kerja aktif ("Haluskan") dan diakhiri tanda titik.'
+        },
+        {
+          dish: '🥩 Memasak Rendang',
+          answer: 'Rebus santan hingga mendidih sambil terus diaduk.',
+          words: ['Rebus', 'santan', 'hingga', 'mendidih', 'sambil', 'terus', 'diaduk.'],
+          tip: 'Hebat! "Rebus" menjelaskan tindakan pertama, lalu diikuti keterangan cara memasaknya.'
+        },
+        {
+          dish: '🍛 Penyajian Hangat',
+          answer: 'Sajikan nasi goreng hangat di atas piring saji.',
+          words: ['Sajikan', 'nasi', 'goreng', 'hangat', 'di', 'atas', 'piring', 'saji.'],
+          tip: 'Tepat sekali! Kata depan "di" ditulis terpisah dari kata tempat "atas".'
+        },
+        {
+          dish: '🟢 Membuat Klepon',
+          answer: 'Masukkan bola ketan ke dalam air yang mendidih.',
+          words: ['Masukkan', 'bola', 'ketan', 'ke', 'dalam', 'air', 'yang', 'mendidih.'],
+          tip: 'Keren! "Masukkan" merupakan kata perintah dengan akhiran -kan yang tepat.'
+        }
+      ];
+
+      // Data Misi 2: Puzzle Langkah Resep (3 Resep x 4 Langkah)
+      const MISI_2_DATA = [
+        {
+          recipeName: '🟢 Cara Membuat Klepon Gula Merah',
+          steps: [
+            'Campurkan tepung ketan dan air daun pandan hingga adonan mudah dibentuk.',
+            'Pipihkan sedikit adonan, isi dengan irisan gula merah, lalu bulatkan rapat.',
+            'Rebus bulatan adonan dalam air mendidih hingga mengapung tanda matang.',
+            'Angkat klepon yang sudah matang dan gulingkan di atas kelapa parut.'
+          ],
+          tip: 'Urutan yang runtut: membuat adonan → mengisi gula → merebus → menaburi kelapa!'
+        },
+        {
+          recipeName: '🥣 Cara Membuat Papeda Khas Papua',
+          steps: [
+            'Masukkan tepung sagu bersih ke dalam mangkuk besar yang tahan panas.',
+            'Tuangkan sedikit air dingin, lalu aduk hingga tepung sagu larut merata.',
+            'Siramkan air mendidih perlahan sambil diaduk cepat hingga mengental bening.',
+            'Sajikan papeda selagi hangat bersama kuah ikan kuning yang gurih.'
+          ],
+          tip: 'Tepung sagu harus dilarutkan dengan air dingin dahulu sebelum disiram air mendidih agar tidak menggumpal.'
+        },
+        {
+          recipeName: '🍗 Cara Membuat Ayam Betutu Bali',
+          steps: [
+            'Cuci bersih daging ayam, lalu lumuri dengan air jeruk nipis dan garam.',
+            'Haluskan bumbu rempah seperti kunyit, jahe, serai, dan bawang merah.',
+            'Balurkan bumbu halus ke seluruh permukaan ayam hingga meresap rata.',
+            'Bungkus ayam dengan daun pisang lalu panggang hingga matang dan harum.'
+          ],
+          tip: 'Langkah teks prosedur berjalan teratur: menyiapkan ayam → menghaluskan bumbu → melumuri → memanggang.'
+        }
+      ];
+
+      // Data Misi 3: Mencocokkan (3 Babak x 4 Pasangan)
+      const MISI_3_DATA = [
+        {
+          title: 'Babak 1: Kuliner Tradisional & Daerah Asalnya',
+          leftLabel: 'Nama Makanan',
+          rightLabel: 'Daerah Asal',
+          pairs: [
+            { id: 'a1', left: '🍗 Ayam Betutu', right: 'Bali', fact: 'Ayam Betutu adalah hidangan berbumbu rempah khas Pulau Bali.' },
+            { id: 'a2', left: '🍲 Gudeg', right: 'Yogyakarta', fact: 'Gudeg merupakan makanan manis gurih ikonik dari Yogyakarta.' },
+            { id: 'a3', left: '🥣 Papeda', right: 'Papua', fact: 'Papeda berbahan sagu adalah makanan pokok masyarakat Papua dan Maluku.' },
+            { id: 'a4', left: '🥩 Rendang', right: 'Sumatera Barat', fact: 'Rendang berasal dari Minangkabau, Sumatera Barat, dan terkenal hingga mancanegara.' }
+          ]
+        },
+        {
+          title: 'Babak 2: Jelajah Cita Rasa Nusantara Lainnya',
+          leftLabel: 'Nama Makanan',
+          rightLabel: 'Daerah Asal',
+          pairs: [
+            { id: 'b1', left: '🍜 Soto Banjar', right: 'Kalimantan Selatan', fact: 'Soto Banjar berkuah harum rempah khas suku Banjar, Kalimantan Selatan.' },
+            { id: 'b2', left: '🟢 Klepon', right: 'Jawa', fact: 'Klepon adalah jajanan pasar tradisional yang populer di Pulau Jawa.' },
+            { id: 'b3', left: '🐟 Pempek', right: 'Sumatera Selatan', fact: 'Pempek berbahan ikan dan sagu berasal dari Palembang, Sumatera Selatan.' },
+            { id: 'b4', left: '🍳 Kerak Telor', right: 'DKI Jakarta', fact: 'Kerak Telor adalah kuliner khas Betawi dari DKI Jakarta.' }
+          ]
+        },
+        {
+          title: 'Babak 3: Makanan & Bahan Utama Pembuatnya',
+          leftLabel: 'Nama Makanan',
+          rightLabel: 'Bahan Utama',
+          pairs: [
+            { id: 'c1', left: '🥩 Rendang', right: 'Daging sapi & santan', fact: 'Rendang dimasak lama dari daging sapi, santan kental, dan aneka rempah.' },
+            { id: 'c2', left: '🍲 Gudeg', right: 'Nangka muda & gula jawa', fact: 'Gudeg dibuat dari nangka muda (gori) yang dimasak bersama gula jawa.' },
+            { id: 'c3', left: '🥣 Papeda', right: 'Tepung sagu', fact: 'Tekstur kenyal papeda dihasilkan dari tepung sagu yang diseduh air panas.' },
+            { id: 'c4', left: '🟢 Klepon', right: 'Tepung ketan & gula merah', fact: 'Klepon terasa kenyal dari tepung ketan dan manis lumer dari isian gula merah.' }
+          ]
+        }
+      ];
+
+      // Data Misi 4: Pilihan Ganda Variasi (4 Soal)
+      const MISI_4_DATA = [
+        {
+          type: 'Kosakata Kerja Memasak',
+          emojiMode: false,
+          promptHTML: `Dalam resep Soto Banjar tertulis: <em>"<span class="mc-highlight-word">Tumis</span> bumbu halus dengan sedikit minyak hingga harum."</em><br>Apa arti kata kerja aktif <strong>menumis</strong>?`,
+          options: [
+            { text: 'Memasak bahan makanan di dalam air yang banyak hingga mendidih', correct: false },
+            { text: 'Menggoreng bahan makanan sebentar dengan sedikit minyak sambil diaduk', correct: true },
+            { text: 'Memasak makanan menggunakan uap air panas di dalam panci tertutup', correct: false },
+            { text: 'Membakar makanan langsung di atas bara api tanpa wadah', correct: false }
+          ],
+          explanation: 'Benar! Menumis berarti memasak sebentar dengan sedikit minyak di wajan agar aroma bumbu keluar.'
+        },
+        {
+          type: 'Pilih Bahan Resep Bergambar',
+          emojiMode: true,
+          promptHTML: `Ibu ingin memasak <strong>Rendang Daging</strong> khas Sumatera Barat.<br>Manakah kelompok bahan bergambar yang paling tepat?`,
+          options: [
+            { emojis: '🥩 🥥 🌶️ 🧄', text: 'Daging sapi, santan kelapa, cabai, bawang putih', correct: true },
+            { emojis: '🍌 🍫 🧀 🍞', text: 'Pisang, cokelat, keju, roti tawar', correct: false },
+            { emojis: '🐟 🍋 🥒 🧊', text: 'Ikan segar, jeruk nipis, mentimun, es batu', correct: false },
+            { emojis: '🌾 💧 🍯 🍓', text: 'Tepung terigu, air, madu, buah stroberi', correct: false }
+          ],
+          explanation: 'Tepat sekali! Rendang menggunakan daging sapi, santan kelapa, cabai, bawang, serta rempah Nusantara.'
+        },
+        {
+          type: 'Tanda Baca dalam Teks Resep',
+          emojiMode: false,
+          promptHTML: `Perhatikan penulisan kalimat langkah resep berikut.<br>Manakah kalimat yang menggunakan <strong>tanda baca koma (,) dan titik (.)</strong> dengan tepat?`,
+          options: [
+            { text: 'Siapkan kunyit jahe serai, dan daun salam?', correct: false },
+            { text: 'Siapkan kunyit, jahe, serai dan daun salam!', correct: false },
+            { text: 'Siapkan kunyit, jahe, serai, dan daun salam.', correct: true },
+            { text: 'Siapkan, kunyit jahe, serai, dan, daun salam.', correct: false }
+          ],
+          explanation: 'Mantap! Dalam perincian lebih dari dua unsur, tanda koma diletakkan di setiap jeda termasuk sebelum kata "dan", lalu diakhiri titik.'
+        },
+        {
+          type: 'Penggunaan Kata Depan yang Tepat',
+          emojiMode: false,
+          promptHTML: `Pilihlah kalimat efektif yang menggunakan kata depan <strong>"di"</strong> atau <strong>"ke"</strong> dengan penulisan yang benar!`,
+          options: [
+            { text: 'Letakkan ayam betutu diatas daun pisang yang bersih.', correct: false },
+            { text: 'Tuangkan kuah santan hangat kedalam mangkuk saji.', correct: false },
+            { text: 'Letakkan ayam betutu di atas daun pisang yang bersih.', correct: true },
+            { text: 'Masukkan gula merah kedepan panci yang mendidih.', correct: false }
+          ],
+          explanation: 'Pintar! Kata depan "di" dan "ke" yang menunjukkan tempat/arah ditulis terpisah ("di atas", "ke dalam").'
+        }
+      ];
+
+      // Data Misi 5: Soal Cerita - Buku Resep Nenek (3 Soal)
+      const MISI_5_STORY = {
+        title: 'Buku Resep Nenek: Rahasia Gudeg Hangat',
+        paragraphs: [
+          'Setiap akhir pekan, Nenek memasak Gudeg khas Yogyakarta kesukaan keluarga. Nenek menyiapkan satu kilogram nangka muda, lima ratus mililiter santan kelapa, dan seratus gram gula jawa.',
+          'Semua bahan dimasukkan ke dalam kendil tanah liat, lalu dimasak dengan api kecil selama tiga jam agar bumbu meresap sempurna dan nangka tidak cepat hancur. Aroma daun salam dan lengkuas membuat dapur terasa hangat dan mengundang selera.'
+        ]
+      };
+
+      const MISI_5_QUESTIONS = [
+        {
+          prompt: 'Apa ide pokok dari cerita di Buku Resep Nenek tersebut?',
+          options: [
+            { text: 'Cara membeli kendil tanah liat di pasar tradisional', correct: false },
+            { text: 'Kebiasaan dan cara Nenek memasak Gudeg khas Yogyakarta beserta takaran bahannya', correct: true },
+            { text: 'Alasan keluarga Nenek lebih menyukai santan daripada gula jawa', correct: false },
+            { text: 'Sejarah penemuan daun salam dan lengkuas di Yogyakarta', correct: false }
+          ],
+          explanation: 'Benar! Seluruh bacaan menceritakan bahan, takaran, dan proses Nenek memasak gudeg.'
+        },
+        {
+          prompt: 'Mengapa gudeg harus dimasak menggunakan api kecil menurut bacaan?',
+          options: [
+            { text: 'Supaya warna santan tetap putih bening', correct: false },
+            { text: 'Agar kendil tanah liat cepat dingin kembali', correct: false },
+            { text: 'Agar bumbu meresap sempurna dan nangka tidak cepat hancur', correct: true },
+            { text: 'Supaya aroma daun salam tidak tercium ke luar dapur', correct: false }
+          ],
+          explanation: 'Tepat! Pada kalimat ketiga dijelaskan bahwa api kecil membuat bumbu meresap sempurna dan nangka tetap utuh.'
+        },
+        {
+          prompt: 'Berapa lama waktu yang dibutuhkan Nenek untuk memasak gudeg tersebut?',
+          options: [
+            { text: 'Satu jam', correct: false },
+            { text: 'Dua jam', correct: false },
+            { text: 'Tiga jam', correct: true },
+            { text: 'Lima jam', correct: false }
+          ],
+          explanation: 'Hebat! Kamu membaca dengan teliti: Nenek memasak gudeg selama tiga jam.'
+        }
+      ];
+
+      /* ==========================================================
+         4. APPLICATION STATE & HELPERS
+      ========================================================== */
+      const state = {
+        studentName: '',
+        activeMissionId: null,
+        missions: {
+          1: { completed: false, score: 0, stars: 0 },
+          2: { completed: false, score: 0, stars: 0 },
+          3: { completed: false, score: 0, stars: 0 },
+          4: { completed: false, score: 0, stars: 0 },
+          5: { completed: false, score: 0, stars: 0 }
+        }
+      };
+
+      function calcStars(score) {
+        if (score >= 85) return 3;
+        if (score >= 60) return 2;
+        if (score > 0) return 1;
+        return 0;
+      }
+
+      function renderStarsHTML(count) {
+        let html = '';
+        for (let i = 1; i <= 3; i++) {
+          html += i <= count
+            ? '<span>⭐</span>'
+            : '<span class="star-empty">⭐</span>';
+        }
+        return html;
+      }
+
+      function getTotalScore() {
+        return Object.values(state.missions).reduce((acc, m) => acc + m.score, 0);
+      }
+
+      function getCompletedCount() {
+        return Object.values(state.missions).filter(m => m.completed).length;
+      }
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      // Ensure puzzle doesn't start already solved
+      function shuffleNotEqualOrder(length) {
+        const orig = Array.from({ length }, (_, i) => i);
+        let shuffled = shuffleArray(orig);
+        let guard = 0;
+        while (shuffled.every((v, idx) => v === idx) && guard < 12) {
+          shuffled = shuffleArray(orig);
+          guard++;
+        }
+        return shuffled;
+      }
+
+      /* ==========================================================
+         5. NAVIGATION & UI ELEMENTS
+      ========================================================== */
+      const screens = {
+        welcome: document.getElementById('screen-welcome'),
+        map: document.getElementById('screen-map'),
+        mission: document.getElementById('screen-mission'),
+        certificate: document.getElementById('screen-certificate')
+      };
+
+      const headerScorePill = document.getElementById('header-score-pill');
+      const headerTotalScore = document.getElementById('header-total-score');
+      const btnBackMap = document.getElementById('btn-back-map');
+      const btnSoundToggle = document.getElementById('btn-sound-toggle');
+
+      function showScreen(name) {
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        screens[name].classList.add('active');
+
+        const isWelcome = name === 'welcome';
+        headerScorePill.style.display = isWelcome ? 'none' : 'inline-flex';
+        btnBackMap.style.display = (name === 'mission' || name === 'certificate') ? 'inline-flex' : 'none';
+        headerTotalScore.textContent = getTotalScore();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      btnSoundToggle.addEventListener('click', () => {
+        sfx.muted = !sfx.muted;
+        if (sfx.muted) {
+          btnSoundToggle.classList.add('muted');
+          btnSoundToggle.textContent = '🔇 Suara: Mati';
+        } else {
+          btnSoundToggle.classList.remove('muted');
+          btnSoundToggle.textContent = '🔊 Suara: Aktif';
+          sfx.playClick();
+        }
+      });
+
+      btnBackMap.addEventListener('click', () => {
+        sfx.playClick();
+        renderMap();
+        showScreen('map');
+      });
+
+      /* ==========================================================
+         6. WELCOME SCREEN LOGIC
+      ========================================================== */
+      const welcomeForm = document.getElementById('welcome-form');
+      const nameInput = document.getElementById('student-name-input');
+      const nameError = document.getElementById('name-error');
+
+      welcomeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const trimmed = nameInput.value.trim();
+        if (!trimmed) {
+          sfx.playWrong();
+          nameError.textContent = 'Tuliskan namamu dulu ya, Koki Cilik!';
+          nameInput.focus();
+          nameInput.classList.remove('shake');
+          void nameInput.offsetWidth;
+          nameInput.classList.add('shake');
+          return;
+        }
+        nameError.textContent = '';
+        state.studentName = trimmed;
+        sfx.playFanfare();
+        renderMap();
+        showScreen('map');
+      });
+
+      nameInput.addEventListener('input', () => {
+        if (nameError.textContent) nameError.textContent = '';
+      });
+
+      /* ==========================================================
+         7. PETA DAPUR NUSANTARA (MENU UTAMA)
+      ========================================================== */
+      function renderMap() {
+        document.getElementById('map-student-name').textContent = state.studentName;
+        const doneCount = getCompletedCount();
+        const totalScore = getTotalScore();
+
+        document.getElementById('map-done-count').textContent = doneCount;
+        document.getElementById('map-total-score').textContent = totalScore;
+        headerTotalScore.textContent = totalScore;
+        document.getElementById('map-progress-fill').style.width = `${(doneCount / 5) * 100}%`;
+
+        const grid = document.getElementById('missions-grid');
+        grid.innerHTML = '';
+
+        MISSIONS_META.forEach(meta => {
+          const progress = state.missions[meta.id];
+          const card = document.createElement('article');
+          card.className = `mission-card${progress.completed ? ' completed' : ''}`;
+
+          card.innerHTML = `
+            <div>
+              <div class="mission-top">
+                <div class="mission-icon ${meta.bgClass}" aria-hidden="true">${meta.icon}</div>
+                <span class="mission-badge">${progress.completed ? '✅ Selesai' : 'Siap Dimainkan'}</span>
+              </div>
+              <h3 style="margin-top: 12px;">${meta.title}</h3>
+              <p>${meta.desc}</p>
+            </div>
+            <div class="mission-footer">
+              <div>
+                <div class="stars-display" aria-label="${progress.stars} dari 3 bintang">${renderStarsHTML(progress.stars)}</div>
+                <div class="score-pill">Skor terbaik: ${progress.score} / 100</div>
+              </div>
+              <button type="button" class="btn ${progress.completed ? 'btn-secondary' : 'btn-primary'}" style="padding: 10px 16px; min-height: 44px; font-size: 0.95rem;">
+                ${progress.completed ? 'Main Ulang' : 'Mulai'}
+              </button>
+            </div>
+          `;
+
+          card.querySelector('button').addEventListener('click', () => {
+            sfx.playClick();
+            startMission(meta.id);
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('btn-change-name').addEventListener('click', () => {
+        sfx.playClick();
+        nameInput.value = state.studentName;
+        showScreen('welcome');
+        nameInput.focus();
+      });
+
+      document.getElementById('btn-open-certificate').addEventListener('click', () => {
+        sfx.playClick();
+        openCertificate();
+      });
+
+      /* ==========================================================
+         8. MISSION ENGINE & SHARED FEEDBACK
+      ========================================================== */
+      const playTitle = document.getElementById('play-mission-title');
+      const playSubtitle = document.getElementById('play-mission-subtitle');
+      const playCounter = document.getElementById('play-question-counter');
+      const playInstruction = document.getElementById('play-instruction');
+      const gameStage = document.getElementById('game-stage');
+      const feedbackBox = document.getElementById('feedback-box');
+      const feedbackText = document.getElementById('feedback-text');
+      const feedbackActions = document.getElementById('feedback-actions');
+
+      function clearFeedback() {
+        feedbackBox.className = 'feedback-box';
+        feedbackText.innerHTML = '';
+        feedbackActions.innerHTML = '';
+      }
+
+      function showFeedback(type, message, actionBtn = null) {
+        feedbackBox.className = `feedback-box show ${type}`;
+        const icon = type === 'correct' ? '🌟' : type === 'wrong' ? '💡' : '📌';
+        feedbackText.innerHTML = `<span style="font-size: 1.35rem;">${icon}</span><span>${message}</span>`;
+        feedbackActions.innerHTML = '';
+        if (actionBtn) {
+          feedbackActions.appendChild(actionBtn);
+        }
+      }
+
+      function makeActionBtn(label, className, onClick) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn ${className}`;
+        b.style.padding = '10px 18px';
+        b.style.minHeight = '42px';
+        b.style.fontSize = '0.95rem';
+        b.textContent = label;
+        b.addEventListener('click', onClick);
+        return b;
+      }
+
+      function startMission(missionId) {
+        state.activeMissionId = missionId;
+        const meta = MISSIONS_META.find(m => m.id === missionId);
+        playTitle.textContent = `${meta.icon} ${meta.title}`;
+        playSubtitle.textContent = meta.desc;
+        clearFeedback();
+        showScreen('mission');
+
+        if (missionId === 1) runMission1();
+        else if (missionId === 2) runMission2();
+        else if (missionId === 3) runMission3();
+        else if (missionId === 4) runMission4();
+        else if (missionId === 5) runMission5();
+      }
+
+      function finishMission(missionId, rawScore) {
+        const finalScore = Math.max(0, Math.min(100, Math.round(rawScore)));
+        const stars = calcStars(finalScore);
+        const prev = state.missions[missionId];
+        state.missions[missionId] = {
+          completed: true,
+          score: Math.max(prev.score, finalScore),
+          stars: Math.max(prev.stars, stars)
+        };
+        headerTotalScore.textContent = getTotalScore();
+
+        clearFeedback();
+        playCounter.textContent = 'Misi Selesai!';
+        playInstruction.textContent = 'Selamat! Kamu sudah menuntaskan misi memasak Bahasa Indonesia ini.';
+        sfx.playFanfare();
+        if (finalScore >= 60) launchConfetti(2600);
+
+        const allDone = getCompletedCount() === 5;
+        gameStage.innerHTML = `
+          <div class="mission-summary pop-in">
+            <div style="font-size: 3.2rem;">${stars >= 3 ? '🏆' : stars === 2 ? '🎉' : '👏'}</div>
+            <h3>${stars >= 3 ? 'Luar Biasa, Koki Hebat!' : stars === 2 ? 'Kerja Bagus!' : 'Terus Berlatih Ya!'}</h3>
+            <div class="summary-stars">${renderStarsHTML(stars)}</div>
+            <p style="font-size: 1.15rem; font-weight: 700; color: var(--terracotta-dark); margin-bottom: 8px;">
+              Skor Misi Ini: ${finalScore} / 100
+            </p>
+            <p style="color: var(--cocoa-soft); margin-bottom: 22px;">
+              ${allDone
+                ? 'Semua 5 misi telah selesai! Ayo lihat Sertifikat Koki Cilik milikmu!'
+                : 'Yuk lanjutkan petualangan ke misi berikutnya di Peta Dapur Nusantara.'}
+            </p>
+            <div class="action-row">
+              ${allDone
+                ? '<button type="button" class="btn btn-pandan" id="summary-cert-btn">🏆 Buka Sertifikat Koki Cilik</button>'
+                : ''}
+              <button type="button" class="btn btn-primary" id="summary-map-btn">🗺️ Kembali ke Peta Dapur</button>
+              <button type="button" class="btn btn-outline" id="summary-retry-btn">🔄 Main Ulang Misi</button>
+            </div>
+          </div>
+        `;
+
+        if (allDone) {
+          document.getElementById('summary-cert-btn').addEventListener('click', () => {
+            sfx.playClick();
+            openCertificate();
+          });
+        }
+        document.getElementById('summary-map-btn').addEventListener('click', () => {
+          sfx.playClick();
+          renderMap();
+          showScreen('map');
+        });
+        document.getElementById('summary-retry-btn').addEventListener('click', () => {
+          sfx.playClick();
+          startMission(missionId);
+        });
+      }
+
+      /* ==========================================================
+         MISI 1: SUSUN KATA (Klik Kata + Drag & Drop + Reset)
+      ========================================================== */
+      function runMission1() {
+        let qIndex = 0;
+        let totalScore = 0;
+
+        function loadQuestion() {
+          const q = MISI_1_DATA[qIndex];
+          let tries = 0;
+          let locked = false;
+
+          playCounter.textContent = `Soal ${qIndex + 1} / ${MISI_1_DATA.length}`;
+          playInstruction.innerHTML = `${q.dish} — Klik kata-kata di bawah (atau seret) untuk menyusun kalimat langkah resep yang tepat!`;
+          clearFeedback();
+
+          const tokens = shuffleArray(q.words.map((text, idx) => ({ id: idx, text })));
+          let answerIds = [];
+          let bankIds = tokens.map(t => t.id);
+
+          function renderBoard() {
+            const answerHTML = answerIds.length
+              ? answerIds.map(id => {
+                  const tok = tokens.find(t => t.id === id);
+                  return `<button type="button" class="word-chip in-answer" draggable="${!locked}" data-zone="answer" data-id="${tok.id}">${tok.text}</button>`;
+                }).join('')
+              : '<span class="zone-placeholder">Klik atau seret kata ke kotak ini sesuai urutan kalimat...</span>';
+
+            const bankHTML = bankIds.length
+              ? bankIds.map(id => {
+                  const tok = tokens.find(t => t.id === id);
+                  return `<button type="button" class="word-chip" draggable="${!locked}" data-zone="bank" data-id="${tok.id}">${tok.text}</button>`;
+                }).join('')
+              : '<span class="zone-placeholder">Semua kata sudah disusun di kotak jawaban!</span>';
+
+            gameStage.innerHTML = `
+              <div style="font-weight: 700; margin-bottom: 6px; color: var(--cocoa-soft);">Kotak Jawabanmu:</div>
+              <div class="word-answer-zone" id="m1-answer-zone">${answerHTML}</div>
+              <div style="font-weight: 700; margin-bottom: 6px; color: var(--cocoa-soft);">Pilihan Kata Acak:</div>
+              <div class="word-bank-zone" id="m1-bank-zone">${bankHTML}</div>
+              <div class="action-row">
+                <button type="button" class="btn btn-outline" id="m1-reset-btn" ${locked ? 'disabled' : ''}>🔄 Reset Kata</button>
+                <button type="button" class="btn btn-pandan" id="m1-check-btn" ${locked ? 'disabled' : ''}>✅ Periksa Kalimat</button>
+              </div>
+            `;
+
+            // Click handlers
+            gameStage.querySelectorAll('.word-chip').forEach(chip => {
+              chip.addEventListener('click', () => {
+                if (locked) return;
+                sfx.playClick();
+                const id = Number(chip.dataset.id);
+                const zone = chip.dataset.zone;
+                if (zone === 'bank') {
+                  bankIds = bankIds.filter(x => x !== id);
+                  answerIds.push(id);
+                } else {
+                  answerIds = answerIds.filter(x => x !== id);
+                  bankIds.push(id);
+                }
+                renderBoard();
+              });
+
+              chip.addEventListener('dragstart', (e) => {
+                if (locked) return;
+                e.dataTransfer.setData('text/plain', JSON.stringify({
+                  id: Number(chip.dataset.id),
+                  zone: chip.dataset.zone
+                }));
+              });
+            });
+
+            const answerZone = document.getElementById('m1-answer-zone');
+            const bankZone = document.getElementById('m1-bank-zone');
+
+            [answerZone, bankZone].forEach(z => {
+              z.addEventListener('dragover', (e) => {
+                if (locked) return;
+                e.preventDefault();
+                z.classList.add('drag-over');
+              });
+              z.addEventListener('dragleave', () => z.classList.remove('drag-over'));
+              z.addEventListener('drop', (e) => {
+                if (locked) return;
+                e.preventDefault();
+                z.classList.remove('drag-over');
+                try {
+                  const payload = JSON.parse(e.dataTransfer.getData('text/plain'));
+                  const targetIsAnswer = z.id === 'm1-answer-zone';
+                  if (targetIsAnswer && payload.zone === 'bank') {
+                    bankIds = bankIds.filter(x => x !== payload.id);
+                    answerIds.push(payload.id);
+                    sfx.playClick();
+                    renderBoard();
+                  } else if (!targetIsAnswer && payload.zone === 'answer') {
+                    answerIds = answerIds.filter(x => x !== payload.id);
+                    bankIds.push(payload.id);
+                    sfx.playClick();
+                    renderBoard();
+                  }
+                } catch (_) {
+                  // Ignore invalid drop
+                }
+              });
+            });
+
+            document.getElementById('m1-reset-btn').addEventListener('click', () => {
+              if (locked) return;
+              sfx.playClick();
+              bankIds = tokens.map(t => t.id);
+              answerIds = [];
+              clearFeedback();
+              renderBoard();
+            });
+
+            document.getElementById('m1-check-btn').addEventListener('click', () => {
+              if (locked) return;
+              if (bankIds.length > 0) {
+                sfx.playWrong();
+                showFeedback('info', 'Susun semua kata ke dalam kotak jawaban dulu sebelum diperiksa ya!');
+                return;
+              }
+
+              const built = answerIds.map(id => tokens.find(t => t.id === id).text).join(' ');
+              if (built === q.answer) {
+                locked = true;
+                const earned = tries === 0 ? 25 : 15;
+                totalScore += earned;
+                sfx.playCorrect();
+                renderBoard();
+                const nextBtn = makeActionBtn(
+                  qIndex + 1 < MISI_1_DATA.length ? 'Soal Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
+                  'btn-primary',
+                  () => {
+                    sfx.playClick();
+                    qIndex++;
+                    if (qIndex < MISI_1_DATA.length) loadQuestion();
+                    else finishMission(1, totalScore);
+                  }
+                );
+                showFeedback('correct', `Hebat! Langkahmu tepat! (+${earned} poin) ${q.tip}`, nextBtn);
+              } else {
+                tries++;
+                sfx.playWrong();
+                answerZone.classList.remove('shake');
+                void answerZone.offsetWidth;
+                answerZone.classList.add('shake');
+
+                if (tries >= 2) {
+                  const revealBtn = makeActionBtn('Tampilkan Jawaban & Lanjut ➡️', 'btn-secondary', () => {
+                    sfx.playClick();
+                    locked = true;
+                    // Auto arrange tokens in right order
+                    const remaining = [...tokens];
+                    answerIds = q.words.map(w => {
+                      const foundIdx = remaining.findIndex(t => t.text === w);
+                      const [picked] = remaining.splice(foundIdx, 1);
+                      return picked.id;
+                    });
+                    bankIds = [];
+                    renderBoard();
+                    const nextBtn = makeActionBtn(
+                      qIndex + 1 < MISI_1_DATA.length ? 'Soal Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
+                      'btn-primary',
+                      () => {
+                        sfx.playClick();
+                        qIndex++;
+                        if (qIndex < MISI_1_DATA.length) loadQuestion();
+                        else finishMission(1, totalScore);
+                      }
+                    );
+                    showFeedback('info', `Kalimat yang tepat: "${q.answer}"`, nextBtn);
+                  });
+                  showFeedback('wrong', 'Yuk, baca lagi urutannya dengan teliti! Cek kata kerja perintah di awal dan tanda titik di akhir.', revealBtn);
+                } else {
+                  showFeedback('wrong', 'Yuk, baca lagi urutannya dengan teliti! Ingat, kalimat langkah resep diawali kata kerja perintah.');
+                }
+              }
+            });
+          }
+
+          renderBoard();
+        }
+
+        loadQuestion();
+      }
+
+      /* ==========================================================
+         MISI 2: PUZZLE LANGKAH RESEP (Naik/Turun + Drag & Drop)
+      ========================================================== */
+      function runMission2() {
+        let rIndex = 0;
+        let earnedPoints = 0;
+        const maxPerRecipe = 100 / MISI_2_DATA.length;
+
+        function loadRecipe() {
+          const recipe = MISI_2_DATA[rIndex];
+          let tries = 0;
+          let locked = false;
+          let order = shuffleNotEqualOrder(recipe.steps.length);
+          let dragSrcIdx = null;
+
+          playCounter.textContent = `Resep ${rIndex + 1} / ${MISI_2_DATA.length}`;
+          playInstruction.textContent = 'Urutkan 4 potongan langkah resep ini dari nomor 1 sampai 4 menggunakan tombol panah atau seret kartunya!';
+          clearFeedback();
+
+          function renderPuzzle() {
+            const listHTML = order.map((stepIdx, pos) => `
+              <div class="step-puzzle-card ${locked ? 'correct-step' : ''}" draggable="${!locked}" data-pos="${pos}">
+                <div class="step-num">${pos + 1}</div>
+                <div class="step-text">${recipe.steps[stepIdx]}</div>
+                <div class="step-controls">
+                  <button type="button" class="move-btn" data-dir="up" data-pos="${pos}" ${locked || pos === 0 ? 'disabled' : ''} aria-label="Pindahkan ke atas">▲</button>
+                  <button type="button" class="move-btn" data-dir="down" data-pos="${pos}" ${locked || pos === order.length - 1 ? 'disabled' : ''} aria-label="Pindahkan ke bawah">▼</button>
+                </div>
+              </div>
+            `).join('');
+
+            gameStage.innerHTML = `
+              <div class="recipe-header-pill">${recipe.recipeName}</div>
+              <div class="steps-puzzle-list" id="m2-list">${listHTML}</div>
+              <div class="action-row">
+                <button type="button" class="btn btn-pandan" id="m2-check-btn" ${locked ? 'disabled' : ''}>✅ Periksa Urutan</button>
+              </div>
+            `;
+
+            gameStage.querySelectorAll('.move-btn').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (locked) return;
+                const pos = Number(btn.dataset.pos);
+                const dir = btn.dataset.dir;
+                const swapWith = dir === 'up' ? pos - 1 : pos + 1;
+                if (swapWith < 0 || swapWith >= order.length) return;
+                sfx.playClick();
+                [order[pos], order[swapWith]] = [order[swapWith], order[pos]];
+                renderPuzzle();
+              });
+            });
+
+            gameStage.querySelectorAll('.step-puzzle-card').forEach(card => {
+              card.addEventListener('dragstart', () => {
+                if (locked) return;
+                dragSrcIdx = Number(card.dataset.pos);
+                card.classList.add('dragging');
+              });
+              card.addEventListener('dragend', () => {
+                card.classList.remove('dragging');
+                dragSrcIdx = null;
+              });
+              card.addEventListener('dragover', (e) => {
+                if (!locked) e.preventDefault();
+              });
+              card.addEventListener('drop', (e) => {
+                if (locked) return;
+                e.preventDefault();
+                const targetIdx = Number(card.dataset.pos);
+                if (dragSrcIdx !== null && dragSrcIdx !== targetIdx) {
+                  const [moved] = order.splice(dragSrcIdx, 1);
+                  order.splice(targetIdx, 0, moved);
+                  dragSrcIdx = null;
+                  sfx.playClick();
+                  renderPuzzle();
+                }
+              });
+            });
+
+            document.getElementById('m2-check-btn').addEventListener('click', () => {
+              if (locked) return;
+              const isCorrect = order.every((stepIdx, pos) => stepIdx === pos);
+              if (isCorrect) {
+                locked = true;
+                const gained = tries === 0 ? maxPerRecipe : maxPerRecipe * 0.65;
+                earnedPoints += gained;
+                sfx.playCorrect();
+                renderPuzzle();
+                const nextBtn = makeActionBtn(
+                  rIndex + 1 < MISI_2_DATA.length ? 'Resep Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
+                  'btn-primary',
+                  () => {
+                    sfx.playClick();
+                    rIndex++;
+                    if (rIndex < MISI_2_DATA.length) loadRecipe();
+                    else finishMission(2, earnedPoints);
+                  }
+                );
+                showFeedback('correct', `Hebat! Langkahmu runtut dan tepat! ${recipe.tip}`, nextBtn);
+              } else {
+                tries++;
+                sfx.playWrong();
+                const listEl = document.getElementById('m2-list');
+                listEl.classList.remove('shake');
+                void listEl.offsetWidth;
+                listEl.classList.add('shake');
+
+                if (tries >= 2) {
+                  const solveBtn = makeActionBtn('Tampilkan Urutan Benar ➡️', 'btn-secondary', () => {
+                    sfx.playClick();
+                    locked = true;
+                    order = [0, 1, 2, 3];
+                    renderPuzzle();
+                    const nextBtn = makeActionBtn(
+                      rIndex + 1 < MISI_2_DATA.length ? 'Resep Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
+                      'btn-primary',
+                      () => {
+                        sfx.playClick();
+                        rIndex++;
+                        if (rIndex < MISI_2_DATA.length) loadRecipe();
+                        else finishMission(2, earnedPoints);
+                      }
+                    );
+                    showFeedback('info', `Urutan yang tepat sudah disusun! ${recipe.tip}`, nextBtn);
+                  });
+                  showFeedback('wrong', 'Yuk, baca lagi urutannya dengan teliti! Mulai dari menyiapkan bahan hingga menyajikan.', solveBtn);
+                } else {
+                  showFeedback('wrong', 'Urutannya masih tertukar! Coba cek langkah persiapan sebelum memasak.');
+                }
+              }
+            });
+          }
+
+          renderPuzzle();
+        }
+
+        loadRecipe();
+      }
+
+      /* ==========================================================
+         MISI 3: MENCOCOKKAN (3 Babak x 4 Pasangan)
+      ========================================================== */
+      function runMission3() {
+        let roundIdx = 0;
+        let mistakes = 0;
+
+        function loadRound() {
+          const round = MISI_3_DATA[roundIdx];
+          playCounter.textContent = `Babak ${roundIdx + 1} / ${MISI_3_DATA.length}`;
+          playInstruction.textContent = `${round.title} — Klik satu kartu di kiri dan pasangannya di kanan!`;
+          clearFeedback();
+
+          const leftItems = shuffleArray(round.pairs.map(p => ({ id: p.id, label: p.left, fact: p.fact })));
+          const rightItems = shuffleArray(round.pairs.map(p => ({ id: p.id, label: p.right, fact: p.fact })));
+          const matchedIds = new Set();
+          let selectedLeft = null;
+          let selectedRight = null;
+          let busy = false;
+
+          function renderMatching() {
+            gameStage.innerHTML = `
+              <div class="matching-grid">
+                <div>
+                  <div class="match-col-title">${round.leftLabel}</div>
+                  <div class="match-col" id="m3-left-col">
+                    ${leftItems.map(item => `
+                      <button type="button"
+                        class="match-card ${matchedIds.has(item.id) ? 'matched' : ''} ${selectedLeft === item.id ? 'selected' : ''}"
+                        data-side="left" data-id="${item.id}"
+                        ${matchedIds.has(item.id) ? 'disabled' : ''}>
+                        ${matchedIds.has(item.id) ? '✅ ' : ''}${item.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div>
+                  <div class="match-col-title">${round.rightLabel}</div>
+                  <div class="match-col" id="m3-right-col">
+                    ${rightItems.map(item => `
+                      <button type="button"
+                        class="match-card ${matchedIds.has(item.id) ? 'matched' : ''} ${selectedRight === item.id ? 'selected' : ''}"
+                        data-side="right" data-id="${item.id}"
+                        ${matchedIds.has(item.id) ? 'disabled' : ''}>
+                        ${matchedIds.has(item.id) ? '✅ ' : ''}${item.label}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+
+            gameStage.querySelectorAll('.match-card').forEach(card => {
+              card.addEventListener('click', () => {
+                if (busy) return;
+                const side = card.dataset.side;
+                const id = card.dataset.id;
+                if (matchedIds.has(id)) return;
+
+                sfx.playClick();
+                if (side === 'left') {
+                  selectedLeft = selectedLeft === id ? null : id;
+                } else {
+                  selectedRight = selectedRight === id ? null : id;
+                }
+
+                if (selectedLeft && selectedRight) {
+                  if (selectedLeft === selectedRight) {
+                    const matchedObj = leftItems.find(x => x.id === selectedLeft);
+                    matchedIds.add(selectedLeft);
+                    selectedLeft = null;
+                    selectedRight = null;
+                    sfx.playCorrect();
+                    renderMatching();
+
+                    if (matchedIds.size === round.pairs.length) {
+                      const nextBtn = makeActionBtn(
+                        roundIdx + 1 < MISI_3_DATA.length ? 'Babak Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
+                        'btn-primary',
+                        () => {
+                          sfx.playClick();
+                          roundIdx++;
+                          if (roundIdx < MISI_3_DATA.length) loadRound();
+                          else finishMission(3, Math.max(40, 100 - mistakes * 6));
+                        }
+                      );
+                      showFeedback('correct', `Semua pasangan cocok! ${matchedObj.fact}`, nextBtn);
+                    } else {
+                      showFeedback('correct', `Tepat! ${matchedObj.fact}`);
+                    }
+                  } else {
+                    mistakes++;
+                    busy = true;
+                    sfx.playWrong();
+                    renderMatching();
+                    const selEls = gameStage.querySelectorAll('.match-card.selected');
+                    selEls.forEach(el => el.classList.add('shake'));
+                    showFeedback('wrong', 'Belum pas nih! Yuk coba pasangkan dengan kartu yang lain.');
+                    setTimeout(() => {
+                      selectedLeft = null;
+                      selectedRight = null;
+                      busy = false;
+                      renderMatching();
+                    }, 460);
+                  }
+                } else {
+                  renderMatching();
+                }
+              });
+            });
+          }
+
+          renderMatching();
+        }
+
+        loadRound();
+      }
+
+      /* ==========================================================
+         SHARED HELPER: PILIHAN GANDA (Misi 4 & Misi 5)
+      ========================================================== */
+      function bindMcOptions(options, onAnswer) {
+        let answered = false;
+        const optBtns = gameStage.querySelectorAll('.mc-option-btn');
+        optBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const chosenIdx = Number(btn.dataset.idx);
+            const isCorrect = options[chosenIdx].correct;
+
+            optBtns.forEach((b, i) => {
+              b.disabled = true;
+              if (options[i].correct) b.classList.add('correct');
+            });
+
+            if (isCorrect) {
+              sfx.playCorrect();
+            } else {
+              btn.classList.add('wrong', 'shake');
+              sfx.playWrong();
+            }
+            onAnswer(isCorrect);
+          });
+        });
+      }
+
+      /* ==========================================================
+         MISI 4: PILIHAN GANDA VARIASI (4 Soal)
+      ========================================================== */
+      function runMission4() {
+        let qIndex = 0;
+        let correctCount = 0;
+
+        function loadQuestion() {
+          const q = MISI_4_DATA[qIndex];
+
+          playCounter.textContent = `Soal ${qIndex + 1} / ${MISI_4_DATA.length}`;
+          playInstruction.textContent = 'Pilih satu jawaban yang paling tepat!';
+          clearFeedback();
+
+          const letters = ['A', 'B', 'C', 'D'];
+          gameStage.innerHTML = `
+            <div class="mc-prompt-card">
+              <span class="mc-type-tag">${q.type}</span>
+              <div class="mc-question">${q.promptHTML}</div>
+            </div>
+            <div class="mc-options-grid">
+              ${q.options.map((opt, idx) => `
+                <button type="button" class="mc-option-btn ${q.emojiMode ? 'emoji-card' : ''}" data-idx="${idx}">
+                  ${q.emojiMode
+                    ? `<div class="emoji-bundle">${opt.emojis}</div><div>${opt.text}</div>`
+                    : `<span class="mc-option-letter">${letters[idx]}</span><span>${opt.text}</span>`
+                  }
+                </button>
+              `).join('')}
+            </div>
+          `;
+
+          bindMcOptions(q.options, (isCorrect) => {
+            if (isCorrect) correctCount++;
+            const nextBtn = makeActionBtn(
+              qIndex + 1 < MISI_4_DATA.length ? 'Soal Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
+              'btn-primary',
+              () => {
+                sfx.playClick();
+                qIndex++;
+                if (qIndex < MISI_4_DATA.length) loadQuestion();
+                else finishMission(4, (correctCount / MISI_4_DATA.length) * 100);
+              }
+            );
+            showFeedback(
+              isCorrect ? 'correct' : 'wrong',
+              isCorrect ? q.explanation : `Kurang tepat. ${q.explanation}`,
+              nextBtn
+            );
+          });
+        }
+
+        loadQuestion();
+      }
+
+      /* ==========================================================
+         MISI 5: SOAL CERITA - BUKU RESEP NENEK (3 Soal)
+      ========================================================== */
+      function runMission5() {
+        let qIndex = 0;
+        let correctCount = 0;
+
+        function loadQuestion() {
+          const q = MISI_5_QUESTIONS[qIndex];
+
+          playCounter.textContent = `Pertanyaan ${qIndex + 1} / ${MISI_5_QUESTIONS.length}`;
+          playInstruction.textContent = 'Bacalah catatan di Buku Resep Nenek dengan cermat, lalu jawab pertanyaannya!';
+          clearFeedback();
+
+          const letters = ['A', 'B', 'C', 'D'];
+          gameStage.innerHTML = `
+            <div class="story-layout">
+              <aside class="grandma-book">
+                <div class="book-ribbon">📖 ${MISI_5_STORY.title}</div>
+                <div class="grandma-story-text">
+                  ${MISI_5_STORY.paragraphs.map(p => `<p style="margin-bottom: 10px;">${p}</p>`).join('')}
+                </div>
+              </aside>
+              <div>
+                <div class="mc-prompt-card">
+                  <span class="mc-type-tag">Pemahaman Bacaan</span>
+                  <div class="mc-question">${q.prompt}</div>
+                </div>
+                <div class="mc-options-grid" style="grid-template-columns: 1fr;">
+                  ${q.options.map((opt, idx) => `
+                    <button type="button" class="mc-option-btn" data-idx="${idx}">
+                      <span class="mc-option-letter">${letters[idx]}</span>
+                      <span>${opt.text}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+
+          bindMcOptions(q.options, (isCorrect) => {
+            if (isCorrect) correctCount++;
+            const nextBtn = makeActionBtn(
+              qIndex + 1 < MISI_5_QUESTIONS.length ? 'Pertanyaan Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
+              'btn-primary',
+              () => {
+                sfx.playClick();
+                qIndex++;
+                if (qIndex < MISI_5_QUESTIONS.length) loadQuestion();
+                else finishMission(5, (correctCount / MISI_5_QUESTIONS.length) * 100);
+              }
+            );
+            showFeedback(
+              isCorrect ? 'correct' : 'wrong',
+              isCorrect ? q.explanation : `Ayo cek lagi bacaan di sebelah kiri. ${q.explanation}`,
+              nextBtn
+            );
+          });
+        }
+
+        loadQuestion();
+      }
+
+      /* ==========================================================
+         9. SERTIFIKAT KOKI CILIK
+      ========================================================== */
+      function openCertificate() {
+        const total = getTotalScore();
+        document.getElementById('cert-student-name').textContent = state.studentName || 'Koki Cilik';
+        document.getElementById('cert-total-score').textContent = total;
+
+        let predikat = '🥄 Koki Pemula';
+        let seal = '🥄';
+        if (total >= 400) {
+          predikat = '👑 Master Koki Nusantara';
+          seal = '🏆';
+        } else if (total >= 250) {
+          predikat = '🌟 Koki Hebat';
+          seal = '🥇';
+        }
+
+        document.getElementById('cert-predikat').textContent = predikat;
+        document.getElementById('cert-seal').textContent = seal;
+
+        const breakdownEl = document.getElementById('cert-breakdown');
+        breakdownEl.innerHTML = MISSIONS_META.map(m => {
+          const prog = state.missions[m.id];
+          return `
+            <div class="cert-mini-box">
+              <div>${m.icon} ${m.shortTitle}</div>
+              <strong>${prog.score} / 100</strong>
+              <div style="font-size: 0.95rem; margin-top: 2px;">${renderStarsHTML(prog.stars)}</div>
+            </div>
+          `;
+        }).join('');
+
+        showScreen('certificate');
+        if (total > 0) {
+          sfx.playFanfare();
+          launchConfetti(3800);
+        }
+      }
+
+      document.getElementById('btn-cert-to-map').addEventListener('click', () => {
+        sfx.playClick();
+        renderMap();
+        showScreen('map');
+      });
+
+      document.getElementById('btn-play-again').addEventListener('click', () => {
+        sfx.playClick();
+        Object.keys(state.missions).forEach(k => {
+          state.missions[k] = { completed: false, score: 0, stars: 0 };
+        });
+        renderMap();
+        showScreen('map');
+      });
+    })();
+  </script>
+</body>
+</html>
