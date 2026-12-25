@@ -3,31 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Petualangan Resep Warisan Daerahku — Bahasa Indonesia Kelas 4 SD</title>
+  <title>Petualangan Resep Warisan Daerahku — Media Pembelajaran Bahasa Indonesia Kelas 4 SD</title>
   <style>
     :root {
       --bg-cream: #FFFDF7;
-      --bg-paper: #FAF2E1;
-      --bg-paper-deep: #F3E4C6;
-      --turmeric-light: #FFF3C4;
+      --bg-paper: #FAF1DF;
+      --bg-paper-deep: #F0DFC0;
+      --turmeric-light: #FFF4C7;
       --turmeric: #F4C44E;
-      --turmeric-dark: #D69B1E;
-      --terracotta-light: #FDE4DA;
-      --terracotta: #EE835D;
-      --terracotta-dark: #D45D35;
-      --pandan-light: #E2F4EA;
-      --pandan: #8FD1AE;
-      --pandan-dark: #3B8C63;
-      --cocoa: #4A3222;
-      --cocoa-soft: #755844;
+      --turmeric-dark: #D49617;
+      --terracotta-light: #FFE6DC;
+      --terracotta: #F0855E;
+      --terracotta-dark: #D65B31;
+      --pandan-light: #E2F6EB;
+      --pandan: #86CEA8;
+      --pandan-dark: #2F855A;
+      --undiksha-light: #E9F2FF;
+      --undiksha-blue: #1D4E89;
+      --undiksha-mid: #3B76C4;
+      --cocoa: #442C1D;
+      --cocoa-soft: #6F5340;
       --white: #FFFFFF;
-      --danger-light: #FFE3E3;
-      --danger: #E05252;
-      --shadow-soft: 0 10px 26px rgba(92, 60, 32, 0.10);
-      --shadow-card: 0 6px 0 rgba(196, 159, 108, 0.35);
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --danger-light: #FFE4E4;
+      --danger: #DC4C4C;
+      --glass-bg: rgba(255, 253, 248, 0.88);
+      --shadow-soft: 0 14px 34px rgba(84, 54, 28, 0.10);
+      --shadow-hover: 0 18px 36px rgba(84, 54, 28, 0.15);
+      --shadow-card: 0 6px 0 rgba(196, 159, 108, 0.30);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
       --font-display: 'Arial Rounded MT Bold', ui-rounded, 'Trebuchet MS', 'Segoe UI', sans-serif;
       --font-body: ui-rounded, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
     }
@@ -41,22 +46,77 @@
     body {
       font-family: var(--font-body);
       color: var(--cocoa);
-      background-color: var(--bg-cream);
-      background-image:
-        radial-gradient(circle at 12% 15%, rgba(244, 196, 78, 0.22) 0%, transparent 32%),
-        radial-gradient(circle at 88% 18%, rgba(143, 209, 174, 0.24) 0%, transparent 30%),
-        radial-gradient(circle at 80% 85%, rgba(238, 131, 93, 0.18) 0%, transparent 34%),
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 34px,
-          rgba(214, 179, 128, 0.08) 34px,
-          rgba(214, 179, 128, 0.08) 35px
-        );
+      background:
+        radial-gradient(circle at 10% 12%, rgba(244, 196, 78, 0.25) 0%, transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(134, 206, 168, 0.25) 0%, transparent 34%),
+        radial-gradient(circle at 82% 86%, rgba(240, 133, 94, 0.20) 0%, transparent 36%),
+        radial-gradient(circle at 18% 82%, rgba(59, 118, 196, 0.10) 0%, transparent 32%),
+        linear-gradient(180deg, #FFFDF8 0%, #FFF8EA 100%);
       min-height: 100vh;
-      line-height: 1.55;
+      line-height: 1.58;
       overflow-x: hidden;
-      padding-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Subtle Floating Background Shapes */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.22;
+      animation: floatSlow 14s ease-in-out infinite;
+    }
+
+    .float-shape.s1 {
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, var(--turmeric), transparent 70%);
+      top: 10%;
+      left: -60px;
+    }
+
+    .float-shape.s2 {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, var(--pandan), transparent 70%);
+      top: 48%;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    .float-shape.s3 {
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, var(--terracotta), transparent 70%);
+      bottom: 6%;
+      left: 12%;
+      animation-delay: -9s;
+    }
+
+    .float-emoji {
+      position: absolute;
+      font-size: 2.2rem;
+      opacity: 0.12;
+      animation: floatSlow 12s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .float-emoji.e1 { top: 18%; right: 8%; animation-delay: -2s; }
+    .float-emoji.e2 { top: 64%; left: 4%; animation-delay: -6s; }
+    .float-emoji.e3 { bottom: 14%; right: 10%; animation-delay: -10s; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(5deg); }
     }
 
     /* Confetti Canvas */
@@ -69,19 +129,21 @@
       z-index: 999;
     }
 
-    /* Top Header Bar */
+    /* Top Header Bar (Glassmorphism) */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 253, 247, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 3px solid var(--bg-paper-deep);
+      z-index: 60;
+      background: rgba(255, 253, 248, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 3px solid rgba(240, 223, 192, 0.9);
+      box-shadow: 0 4px 18px rgba(84, 54, 28, 0.06);
       padding: 10px 20px;
     }
 
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -93,41 +155,112 @@
     .brand-mini {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.08rem;
-      color: var(--cocoa);
+      gap: 12px;
+      cursor: pointer;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--turmeric), var(--terracotta));
-      display: grid;
+    .logo-frame {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-undiksha-nav {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: var(--white);
+      padding: 3px;
+      border: 2px solid var(--bg-paper-deep);
+      box-shadow: 0 3px 8px rgba(29, 78, 137, 0.14);
+    }
+
+    .logo-fallback-nav {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--undiksha-blue), var(--undiksha-mid));
+      color: var(--white);
+      display: none;
       place-items: center;
-      font-size: 1.35rem;
-      box-shadow: 0 3px 0 rgba(180, 90, 50, 0.28);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.05;
+      border: 2px solid var(--turmeric);
+      box-shadow: 0 3px 8px rgba(29, 78, 137, 0.18);
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-main-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--cocoa);
+      line-height: 1.2;
+    }
+
+    .brand-sub-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--undiksha-blue);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      position: relative;
     }
 
     .pill-info {
-      background: var(--turmeric-light);
+      background: linear-gradient(135deg, var(--turmeric-light), #FFE89E);
       border: 2px solid var(--turmeric);
       border-radius: 999px;
       padding: 6px 14px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      position: relative;
+      box-shadow: 0 3px 0 rgba(212, 150, 23, 0.25);
+    }
+
+    .points-popup {
+      position: absolute;
+      top: -12px;
+      right: 8px;
+      background: var(--pandan-dark);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 4px 10px rgba(47, 133, 90, 0.35);
+      z-index: 80;
+    }
+
+    .points-popup.animate {
+      animation: floatPoints 1.1s ease forwards;
+    }
+
+    @keyframes floatPoints {
+      0% { opacity: 0; transform: translateY(8px) scale(0.75); }
+      22% { opacity: 1; transform: translateY(-8px) scale(1.1); }
+      80% { opacity: 1; transform: translateY(-20px) scale(1); }
+      100% { opacity: 0; transform: translateY(-30px) scale(0.95); }
     }
 
     .btn-icon {
@@ -139,18 +272,19 @@
       padding: 7px 14px;
       font-family: var(--font-body);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-icon:hover {
       transform: translateY(-2px);
       background: var(--turmeric-light);
       border-color: var(--turmeric);
+      box-shadow: 0 4px 10px rgba(84, 54, 28, 0.08);
     }
 
     .btn-icon.muted {
@@ -161,15 +295,19 @@
 
     /* Main Container */
     .app-container {
-      max-width: 980px;
+      width: 100%;
+      max-width: 1040px;
       margin: 22px auto 0;
-      padding: 0 18px;
+      padding: 0 18px 28px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
     }
 
     /* Screens */
     .screen {
       display: none;
-      animation: fadeSlideIn 0.36s ease forwards;
+      animation: fadeSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .screen.active {
@@ -179,11 +317,11 @@
     @keyframes fadeSlideIn {
       from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(16px) scale(0.99);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
@@ -201,7 +339,7 @@
 
     @keyframes popIn {
       0% { transform: scale(0.9); opacity: 0; }
-      70% { transform: scale(1.04); opacity: 1; }
+      70% { transform: scale(1.03); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
@@ -214,9 +352,9 @@
       appearance: none;
       border: none;
       border-radius: 18px;
-      padding: 13px 24px;
+      padding: 13px 22px;
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -224,10 +362,10 @@
       justify-content: center;
       gap: 8px;
       min-height: 48px;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
-    .btn:active {
+    .btn:active:not(:disabled) {
       transform: translateY(3px);
     }
 
@@ -250,7 +388,7 @@
     }
 
     .btn-secondary {
-      background: linear-gradient(180deg, #FFE07D, var(--turmeric));
+      background: linear-gradient(180deg, #FFE184, var(--turmeric));
       color: var(--cocoa);
       box-shadow: 0 5px 0 #C78E18;
     }
@@ -261,14 +399,25 @@
     }
 
     .btn-pandan {
-      background: linear-gradient(180deg, #74C69D, var(--pandan-dark));
+      background: linear-gradient(180deg, #6EC99B, var(--pandan-dark));
       color: var(--white);
-      box-shadow: 0 5px 0 #286646;
+      box-shadow: 0 5px 0 #1F5E3E;
     }
 
     .btn-pandan:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 7px 0 #286646;
+      box-shadow: 0 7px 0 #1F5E3E;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #4B85D1, var(--undiksha-blue));
+      color: var(--white);
+      box-shadow: 0 5px 0 #12335C;
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #12335C;
     }
 
     .btn-outline {
@@ -285,7 +434,9 @@
 
     /* Card Surface */
     .recipe-card {
-      background: var(--white);
+      background: var(--glass-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 3px solid var(--bg-paper-deep);
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-soft);
@@ -293,86 +444,175 @@
       position: relative;
     }
 
-    /* WELCOME SCREEN */
-    .welcome-card {
-      text-align: center;
-      background: linear-gradient(180deg, #FFFDF7 0%, #FFF7E4 100%);
-      padding: 36px 26px 40px;
-      overflow: hidden;
+    .page-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 3px dashed var(--bg-paper-deep);
     }
 
-    .welcome-tag {
-      display: inline-block;
+    .page-title-group h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      color: var(--cocoa);
+      line-height: 1.25;
+    }
+
+    .page-title-group p {
+      color: var(--cocoa-soft);
+      font-size: 0.98rem;
+      margin-top: 2px;
+    }
+
+    /* ==========================================================
+       HOME / BERANDA SCREEN
+    ========================================================== */
+    .home-hero {
+      background: linear-gradient(155deg, rgba(255, 253, 248, 0.96) 0%, rgba(255, 244, 214, 0.94) 55%, rgba(226, 246, 235, 0.92) 100%);
+      border: 3px solid var(--turmeric);
+      border-radius: var(--radius-xl);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-undiksha-hero {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 5px;
+      border: 3px solid var(--undiksha-light);
+      box-shadow: 0 6px 16px rgba(29, 78, 137, 0.16);
+    }
+
+    .logo-fallback-hero {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--undiksha-blue), var(--undiksha-mid));
+      color: var(--white);
+      display: none;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 6px;
+      border: 3px solid var(--turmeric);
+      box-shadow: 0 6px 16px rgba(29, 78, 137, 0.18);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .univ-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--undiksha-light);
+      color: var(--undiksha-blue);
+      border: 2px solid #BBD4F7;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      width: fit-content;
+    }
+
+    .subject-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: var(--pandan-light);
       color: var(--pandan-dark);
       border: 2px solid var(--pandan);
-      padding: 6px 16px;
       border-radius: 999px;
+      padding: 4px 12px;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 14px;
+      font-size: 0.85rem;
+      width: fit-content;
     }
 
-    .welcome-title {
+    .home-title {
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      line-height: 1.2;
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      line-height: 1.18;
       color: var(--cocoa);
       margin-bottom: 10px;
     }
 
-    .welcome-title span {
+    .home-title span {
       color: var(--terracotta-dark);
     }
 
-    .welcome-subtitle {
-      font-size: 1.08rem;
+    .home-desc {
+      font-size: 1.04rem;
       color: var(--cocoa-soft);
-      max-width: 640px;
-      margin: 0 auto 24px;
+      margin-bottom: 16px;
     }
 
     .kuliner-showcase {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 18px auto 26px;
-      max-width: 700px;
+      gap: 8px;
     }
 
     .food-chip {
       background: var(--white);
       border: 2px solid var(--bg-paper-deep);
       border-radius: 999px;
-      padding: 7px 14px;
+      padding: 5px 12px;
       font-weight: 700;
-      font-size: 0.93rem;
-      box-shadow: 0 3px 0 rgba(196, 159, 108, 0.25);
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 rgba(196, 159, 108, 0.22);
+      transition: transform 0.16s ease;
     }
 
-    .name-form {
-      max-width: 440px;
-      margin: 0 auto;
+    .food-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-name-panel {
       background: var(--white);
-      border: 3px solid var(--turmeric);
+      border: 3px solid var(--bg-paper-deep);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 20px;
+      text-align: center;
       box-shadow: var(--shadow-soft);
     }
 
-    .name-form label {
+    .hero-name-panel label {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.1rem;
-      margin-bottom: 10px;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
       color: var(--cocoa);
     }
 
     .input-name {
       width: 100%;
-      padding: 14px 18px;
-      font-size: 1.1rem;
+      padding: 12px 16px;
+      font-size: 1.05rem;
       font-family: var(--font-body);
       font-weight: 700;
       color: var(--cocoa);
@@ -386,18 +626,451 @@
 
     .input-name:focus {
       border-color: var(--terracotta);
-      box-shadow: 0 0 0 4px rgba(238, 131, 93, 0.2);
+      box-shadow: 0 0 0 4px rgba(240, 133, 94, 0.20);
     }
 
-    .input-error {
-      color: var(--danger);
-      font-weight: 700;
-      font-size: 0.92rem;
+    .name-status-hint {
+      font-size: 0.86rem;
+      color: var(--cocoa-soft);
       margin-top: 8px;
-      min-height: 22px;
+      font-weight: 700;
     }
 
-    /* MENU UTAMA (PETA DAPUR NUSANTARA) */
+    /* 4 Main Menu Cards */
+    .home-menu-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .home-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .nav-card {
+      appearance: none;
+      text-align: left;
+      background: var(--white);
+      border: 3px solid var(--bg-paper-deep);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 0 rgba(212, 185, 146, 0.35), var(--shadow-soft);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--cocoa);
+    }
+
+    .nav-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 0 rgba(212, 185, 146, 0.40), var(--shadow-hover);
+    }
+
+    .nav-card:active {
+      transform: translateY(1px);
+    }
+
+    .nav-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-num-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .nav-big-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-card:hover .nav-big-icon {
+      transform: scale(1.1) rotate(-4deg);
+    }
+
+    .nav-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+    }
+
+    .nav-card p {
+      font-size: 0.9rem;
+      color: var(--cocoa-soft);
+      line-height: 1.45;
+    }
+
+    .nav-cta {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 2px dashed var(--bg-paper-deep);
+    }
+
+    /* Card color themes */
+    .nav-card-guide { border-color: #BDD5F7; }
+    .nav-card-guide .nav-num-badge { background: var(--undiksha-light); color: var(--undiksha-blue); }
+    .nav-card-guide .nav-big-icon { background: var(--undiksha-light); border: 2px solid #B6D0F7; }
+    .nav-card-guide .nav-cta { color: var(--undiksha-blue); }
+
+    .nav-card-cptp { border-color: #F4CF75; }
+    .nav-card-cptp .nav-num-badge { background: var(--turmeric-light); color: #9E6E08; }
+    .nav-card-cptp .nav-big-icon { background: var(--turmeric-light); border: 2px solid var(--turmeric); }
+    .nav-card-cptp .nav-cta { color: #9E6E08; }
+
+    .nav-card-materi { border-color: #A2DFBE; }
+    .nav-card-materi .nav-num-badge { background: var(--pandan-light); color: var(--pandan-dark); }
+    .nav-card-materi .nav-big-icon { background: var(--pandan-light); border: 2px solid var(--pandan); }
+    .nav-card-materi .nav-cta { color: var(--pandan-dark); }
+
+    /* Highlighted #4 Games Card */
+    .nav-card-games {
+      background: linear-gradient(155deg, #FF8E66 0%, #D9552A 100%);
+      border-color: #B83D17;
+      color: var(--white);
+      box-shadow: 0 8px 0 #9D3211, 0 16px 32px rgba(214, 91, 49, 0.30);
+    }
+
+    .nav-card-games:hover {
+      box-shadow: 0 12px 0 #9D3211, 0 22px 38px rgba(214, 91, 49, 0.38);
+    }
+
+    .nav-card-games .nav-num-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-card-games .nav-big-icon {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #FFE4B8;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-card-games p {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .nav-card-games .nav-cta {
+      color: #FFF4C7;
+      border-top-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .games-sparkle-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--turmeric);
+      color: var(--cocoa);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ==========================================================
+       HALAMAN 1: PETUNJUK PENGGUNAAN
+    ========================================================== */
+    .steps-guide-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .guide-step-card {
+      background: var(--white);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 5px 14px rgba(84, 54, 28, 0.05);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .guide-step-card:hover {
+      transform: translateX(4px);
+      border-color: var(--terracotta);
+    }
+
+    .guide-step-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric);
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .guide-step-tag {
+      display: inline-block;
+      background: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .guide-step-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .guide-step-card p, .guide-step-card li {
+      color: var(--cocoa-soft);
+      font-size: 0.97rem;
+    }
+
+    .guide-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .rule-pill-card {
+      background: var(--bg-cream);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================
+       HALAMAN 2: CP & TP
+    ========================================================== */
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 2px solid var(--bg-paper-deep);
+      background: var(--white);
+      color: var(--cocoa);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--turmeric-light);
+      border-color: var(--turmeric);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--undiksha-blue), var(--undiksha-mid));
+      color: var(--white);
+      border-color: var(--undiksha-blue);
+      box-shadow: 0 4px 12px rgba(29, 78, 137, 0.22);
+    }
+
+    .cptp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .cptp-card {
+      background: var(--white);
+      border: 3px solid var(--bg-paper-deep);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(84, 54, 28, 0.06);
+    }
+
+    .cptp-card.cp-theme { border-left: 8px solid var(--undiksha-blue); }
+    .cptp-card.tp-theme { border-left: 8px solid var(--pandan-dark); }
+
+    .cptp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .cp-theme .cptp-badge { background: var(--undiksha-light); color: var(--undiksha-blue); }
+    .tp-theme .cptp-badge { background: var(--pandan-light); color: var(--pandan-dark); }
+
+    .tp-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tp-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-cream);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .tp-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--pandan-dark);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================
+       HALAMAN 3: MATERI INTERAKTIF
+    ========================================================== */
+    .materi-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .materi-pill-btn {
+      appearance: none;
+      border: 2px solid var(--bg-paper-deep);
+      background: var(--white);
+      color: var(--cocoa);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .materi-pill-btn:hover {
+      background: var(--pandan-light);
+      border-color: var(--pandan);
+    }
+
+    .materi-pill-btn.active {
+      background: var(--pandan-dark);
+      color: var(--white);
+      border-color: var(--pandan-dark);
+      box-shadow: 0 4px 10px rgba(47, 133, 90, 0.25);
+    }
+
+    .materi-slide-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF2 100%);
+      border: 3px solid var(--turmeric);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .materi-slide-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .materi-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--turmeric-light);
+      border: 2px solid var(--turmeric);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .materi-slide-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+
+    .materi-points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .materi-mini-card {
+      background: var(--white);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .materi-mini-card strong {
+      display: block;
+      font-family: var(--font-display);
+      color: var(--terracotta-dark);
+      margin-bottom: 4px;
+    }
+
+    .materi-example-box {
+      background: var(--pandan-light);
+      border: 2px dashed var(--pandan-dark);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 12px;
+    }
+
+    /* ==========================================================
+       PETA DAPUR NUSANTARA (GAMES HUB)
+    ========================================================== */
     .map-header {
       background: linear-gradient(135deg, var(--turmeric-light), var(--terracotta-light));
       border: 3px solid var(--turmeric);
@@ -408,7 +1081,7 @@
       justify-content: space-between;
       gap: 18px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-soft);
     }
 
@@ -426,7 +1099,7 @@
     .map-stats {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -434,13 +1107,13 @@
       background: var(--white);
       border: 2px solid var(--bg-paper-deep);
       border-radius: 18px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       text-align: center;
-      min-width: 112px;
+      min-width: 105px;
     }
 
     .stat-box .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--cocoa-soft);
       text-transform: uppercase;
@@ -449,7 +1122,7 @@
 
     .stat-box .stat-value {
       font-family: var(--font-display);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--terracotta-dark);
     }
 
@@ -574,41 +1247,93 @@
       color: var(--cocoa-soft);
     }
 
-    .map-bottom-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 8px;
+    /* ==========================================================
+       MISSION PLAY SCREEN & GAME HUD
+    ========================================================== */
+    .game-hud {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(135deg, #FFF7E2, #F3FBF7);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      position: relative;
     }
 
-    /* MISSION PLAY SCREEN */
+    .hud-progress-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hud-progress-label {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-progress-track {
+      height: 11px;
+      background: var(--white);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hud-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--turmeric), var(--pandan-dark));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .hud-score-pill {
+      background: var(--white);
+      border: 2px solid var(--turmeric);
+      border-radius: 14px;
+      padding: 6px 14px;
+      text-align: center;
+      position: relative;
+      min-width: 118px;
+    }
+
+    .hud-score-pill small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cocoa-soft);
+      text-transform: uppercase;
+    }
+
+    .hud-score-pill strong {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--terracotta-dark);
+    }
+
     .mission-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .mission-title-area h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      font-size: clamp(1.28rem, 2.5vw, 1.65rem);
     }
 
     .mission-title-area p {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--cocoa-soft);
-    }
-
-    .question-progress {
-      background: var(--turmeric-light);
-      border: 2px solid var(--turmeric);
-      border-radius: 999px;
-      padding: 6px 16px;
-      font-family: var(--font-display);
-      font-size: 0.98rem;
     }
 
     .instruction-box {
@@ -635,9 +1360,7 @@
       animation: popIn 0.25s ease;
     }
 
-    .feedback-box.show {
-      display: flex;
-    }
+    .feedback-box.show { display: flex; }
 
     .feedback-box.correct {
       background: var(--pandan-light);
@@ -766,19 +1489,9 @@
       transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .step-puzzle-card:hover {
-      border-color: var(--terracotta);
-    }
-
-    .step-puzzle-card.dragging {
-      opacity: 0.55;
-      border-style: dashed;
-    }
-
-    .step-puzzle-card.correct-step {
-      background: var(--pandan-light);
-      border-color: var(--pandan-dark);
-    }
+    .step-puzzle-card:hover { border-color: var(--terracotta); }
+    .step-puzzle-card.dragging { opacity: 0.55; border-style: dashed; }
+    .step-puzzle-card.correct-step { background: var(--pandan-light); border-color: var(--pandan-dark); }
 
     .step-num {
       width: 38px;
@@ -793,17 +1506,8 @@
       flex-shrink: 0;
     }
 
-    .step-text {
-      flex: 1;
-      font-size: 1.04rem;
-      font-weight: 700;
-    }
-
-    .step-controls {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .step-text { flex: 1; font-size: 1.04rem; font-weight: 700; }
+    .step-controls { display: flex; gap: 6px; flex-shrink: 0; }
 
     .move-btn {
       width: 40px;
@@ -817,18 +1521,11 @@
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s ease;
     }
 
-    .move-btn:hover:not(:disabled) {
-      background: var(--turmeric-light);
-      border-color: var(--turmeric-dark);
-    }
-
-    .move-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
+    .move-btn:hover:not(:disabled) { background: var(--turmeric-light); border-color: var(--turmeric-dark); }
+    .move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     /* MISI 3: MENCOCOKKAN */
     .matching-grid {
@@ -846,11 +1543,7 @@
       color: var(--cocoa-soft);
     }
 
-    .match-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .match-col { display: flex; flex-direction: column; gap: 12px; }
 
     .match-card {
       appearance: none;
@@ -870,26 +1563,9 @@
       transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
-    .match-card:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--turmeric-dark);
-      background: var(--turmeric-light);
-    }
-
-    .match-card.selected {
-      border-color: var(--terracotta-dark);
-      background: var(--terracotta-light);
-      box-shadow: 0 4px 0 var(--terracotta);
-      transform: scale(1.02);
-    }
-
-    .match-card.matched {
-      background: var(--pandan-light);
-      border-color: var(--pandan-dark);
-      color: #1F593B;
-      box-shadow: 0 4px 0 var(--pandan);
-      cursor: default;
-    }
+    .match-card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--turmeric-dark); background: var(--turmeric-light); }
+    .match-card.selected { border-color: var(--terracotta-dark); background: var(--terracotta-light); box-shadow: 0 4px 0 var(--terracotta); transform: scale(1.02); }
+    .match-card.matched { background: var(--pandan-light); border-color: var(--pandan-dark); color: #1F593B; box-shadow: 0 4px 0 var(--pandan); cursor: default; }
 
     /* MISI 4: PILIHAN GANDA VARIASI */
     .mc-prompt-card {
@@ -911,11 +1587,7 @@
       margin-bottom: 8px;
     }
 
-    .mc-question {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      line-height: 1.4;
-    }
+    .mc-question { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.4; }
 
     .mc-highlight-word {
       display: inline-block;
@@ -953,11 +1625,7 @@
       transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
-    .mc-option-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--terracotta);
-      background: var(--bg-paper);
-    }
+    .mc-option-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--terracotta); background: var(--bg-paper); }
 
     .mc-option-letter {
       width: 34px;
@@ -971,31 +1639,12 @@
       flex-shrink: 0;
     }
 
-    .mc-option-btn.emoji-card {
-      flex-direction: column;
-      text-align: center;
-      padding: 16px;
-    }
+    .mc-option-btn.emoji-card { flex-direction: column; text-align: center; padding: 16px; }
+    .emoji-bundle { font-size: 2rem; letter-spacing: 4px; margin-bottom: 4px; }
+    .mc-option-btn.correct { background: var(--pandan-light); border-color: var(--pandan-dark); box-shadow: 0 4px 0 var(--pandan); }
+    .mc-option-btn.wrong { background: var(--danger-light); border-color: var(--danger); box-shadow: 0 4px 0 #E59898; }
 
-    .emoji-bundle {
-      font-size: 2rem;
-      letter-spacing: 4px;
-      margin-bottom: 4px;
-    }
-
-    .mc-option-btn.correct {
-      background: var(--pandan-light);
-      border-color: var(--pandan-dark);
-      box-shadow: 0 4px 0 var(--pandan);
-    }
-
-    .mc-option-btn.wrong {
-      background: var(--danger-light);
-      border-color: var(--danger);
-      box-shadow: 0 4px 0 #E59898;
-    }
-
-    /* MISI 5: BUKU RESEP NENEK (SOAL CERITA) */
+    /* MISI 5: BUKU RESEP NENEK */
     .story-layout {
       display: grid;
       grid-template-columns: 1fr 1.12fr;
@@ -1039,72 +1688,102 @@
       font-weight: 600;
     }
 
-    /* MISSION COMPLETE MODAL / PANEL */
-    .mission-summary {
-      text-align: center;
-      padding: 24px 14px;
-    }
+    /* MISSION SUMMARY */
+    .mission-summary { text-align: center; padding: 24px 14px; }
+    .mission-summary h3 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 8px; }
+    .summary-stars { font-size: 2.6rem; margin: 12px 0; }
 
-    .mission-summary h3 {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      margin-bottom: 8px;
-    }
-
-    .summary-stars {
-      font-size: 2.6rem;
-      margin: 12px 0;
-    }
-
-    /* CERTIFICATE SCREEN */
+    /* ==========================================================
+       CERTIFICATE / HASIL AKHIR SCREEN
+    ========================================================== */
     .certificate-wrapper {
       background: linear-gradient(135deg, #FFFDF5 0%, #FFF3D4 100%);
       border: 8px double var(--turmeric-dark);
       border-radius: 28px;
-      padding: 36px 28px;
+      padding: 34px 28px;
       text-align: center;
       position: relative;
       box-shadow: var(--shadow-soft);
     }
 
     .cert-seal {
-      width: 86px;
-      height: 86px;
+      width: 84px;
+      height: 84px;
       margin: 0 auto 12px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--turmeric), var(--terracotta));
       color: var(--white);
       display: grid;
       place-items: center;
-      font-size: 2.6rem;
+      font-size: 2.5rem;
       border: 4px solid var(--white);
       box-shadow: 0 6px 16px rgba(212, 93, 53, 0.3);
     }
 
     .cert-subtitle {
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--terracotta-dark);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       margin-bottom: 6px;
     }
 
     .cert-title {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
       color: var(--cocoa);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .cert-student-name {
       display: inline-block;
       font-family: var(--font-display);
-      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-size: clamp(1.45rem, 3.4vw, 2.1rem);
       color: var(--pandan-dark);
       border-bottom: 4px dashed var(--turmeric-dark);
       padding: 4px 26px 8px;
-      margin: 8px 0 14px;
+      margin: 6px 0 14px;
+    }
+
+    .final-score-grid {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 14px auto;
+    }
+
+    .final-score-card {
+      background: var(--white);
+      border: 3px solid var(--turmeric);
+      border-radius: 20px;
+      padding: 14px 24px;
+      min-width: 195px;
+      box-shadow: 0 5px 14px rgba(84, 54, 28, 0.08);
+    }
+
+    .final-score-card.grade-highlight {
+      border-color: var(--pandan-dark);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E8F9F0 100%);
+    }
+
+    .final-score-card small {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cocoa-soft);
+      text-transform: uppercase;
+    }
+
+    .final-score-card strong {
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      color: var(--terracotta-dark);
+    }
+
+    .final-score-card.grade-highlight strong {
+      color: var(--pandan-dark);
     }
 
     .predikat-badge {
@@ -1114,17 +1793,28 @@
       border-radius: 999px;
       padding: 10px 26px;
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--cocoa);
-      margin: 12px 0 20px;
+      margin: 10px 0 12px;
+    }
+
+    .motivation-box {
+      max-width: 650px;
+      margin: 6px auto 18px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-weight: 700;
+      color: var(--cocoa);
     }
 
     .cert-breakdown {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
-      max-width: 780px;
-      margin: 18px auto 26px;
+      max-width: 820px;
+      margin: 14px auto 24px;
     }
 
     .cert-mini-box {
@@ -1143,6 +1833,59 @@
       margin-top: 2px;
     }
 
+    /* ==========================================================
+       PROFIL PEMBUAT SCREEN
+    ========================================================== */
+    .profile-card-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--white);
+      border: 3px solid var(--undiksha-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .profile-avatar-box {
+      width: 120px;
+      height: 120px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--undiksha-light), var(--turmeric-light));
+      border: 3px solid var(--undiksha-mid);
+      display: grid;
+      place-items: center;
+      padding: 10px;
+    }
+
+    .profile-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .profile-item {
+      background: var(--bg-cream);
+      border: 2px solid var(--bg-paper-deep);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .profile-item small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cocoa-soft);
+      text-transform: uppercase;
+    }
+
+    .profile-item strong {
+      font-size: 1rem;
+      color: var(--cocoa);
+    }
+
     .action-row {
       display: flex;
       justify-content: center;
@@ -1150,45 +1893,101 @@
       flex-wrap: wrap;
     }
 
+    /* Footer */
+    .app-footer {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 253, 248, 0.85);
+      border-top: 2px solid var(--bg-paper-deep);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--cocoa-soft);
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .home-nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .home-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 780px) {
-      .story-layout {
+      .story-layout { grid-template-columns: 1fr; }
+      .matching-grid { grid-template-columns: 1fr; }
+      .game-hud { grid-template-columns: 1fr 1fr; }
+      .hud-progress-col { grid-column: 1 / -1; }
+      .recipe-card { padding: 20px 16px; }
+      .certificate-wrapper { padding: 24px 16px; }
+      .profile-card-layout { grid-template-columns: 1fr; text-align: center; }
+      .profile-avatar-box { margin: 0 auto; }
+    }
+
+    @media (max-width: 540px) {
+      .home-nav-grid {
         grid-template-columns: 1fr;
       }
-      .matching-grid {
-        grid-template-columns: 1fr;
-      }
-      .recipe-card {
-        padding: 20px 16px;
-      }
-      .certificate-wrapper {
-        padding: 24px 16px;
+      .footer-inner {
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Decorative Floating Background Shapes -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="float-shape s1"></div>
+    <div class="float-shape s2"></div>
+    <div class="float-shape s3"></div>
+    <span class="float-emoji e1">🍲</span>
+    <span class="float-emoji e2">🌿</span>
+    <span class="float-emoji e3">📖</span>
+  </div>
+
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- TOP BAR -->
+  <!-- TOP HEADER / NAVBAR -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-mini">
-        <div class="brand-badge" aria-hidden="true">🍲</div>
-        <div>
-          <div>Resep Warisan Daerahku</div>
-          <div style="font-size: 0.78rem; color: var(--cocoa-soft); font-family: var(--font-body);">
-            Bahasa Indonesia • Kelas 4 SD
-          </div>
+      <div class="brand-mini" id="nav-brand-home" title="Kembali ke Beranda">
+        <div class="logo-frame">
+          <img
+            src="logo-undiksha.png"
+            alt="Logo Undiksha"
+            class="logo-undiksha-nav"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+          />
+          <div class="logo-fallback-nav" aria-hidden="true">UNDIKSHA</div>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-main-title">Resep Warisan Daerahku</span>
+          <span class="brand-sub-title">Bahasa Indonesia Kelas 4 SD • Undiksha</span>
         </div>
       </div>
 
       <div class="topbar-actions">
-        <div class="pill-info" id="header-score-pill" style="display: none;">
-          ⭐ Skor: <span id="header-total-score">0</span> / 500
+        <div class="pill-info" id="header-score-pill">
+          ⭐ Poin: <span id="header-total-score">0</span> / 500
+          <span class="points-popup" id="header-points-popup">+25</span>
         </div>
-        <button type="button" class="btn-icon" id="btn-back-map" style="display: none;">
-          🗺️ Peta Dapur
+        <button type="button" class="btn-icon" id="btn-nav-home" style="display: none;">
+          🏠 Beranda
+        </button>
+        <button type="button" class="btn-icon" id="btn-nav-profile">
+          👩‍🏫 Profil Pembuat
         </button>
         <button type="button" class="btn-icon" id="btn-sound-toggle" aria-label="Suara Aktif">
           🔊 Suara: Aktif
@@ -1198,54 +1997,48 @@
   </header>
 
   <main class="app-container">
-    <!-- 1. WELCOME SCREEN -->
-    <section id="screen-welcome" class="screen active">
-      <div class="recipe-card welcome-card">
-        <div class="welcome-tag">🇮🇩 Media Pembelajaran Interaktif Bahasa Indonesia Kelas 4 SD</div>
+    <!-- ======================================================
+         HOME / BERANDA (4 MENU UTAMA)
+    ======================================================= -->
+    <section id="screen-home" class="screen active">
+      <div class="home-hero">
+        <div>
+          <div class="hero-identity">
+            <div class="logo-frame">
+              <img
+                src="logo-undiksha.png"
+                alt="Logo Undiksha"
+                class="logo-undiksha-hero"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+              />
+              <div class="logo-fallback-hero" aria-hidden="true">LOGO<br>UNDIKSHA</div>
+            </div>
+            <div class="hero-badges">
+              <span class="univ-badge">🏛️ Universitas Pendidikan Ganesha</span>
+              <span class="subject-badge">🇮🇩 Bahasa Indonesia • Kelas 4 SD</span>
+            </div>
+          </div>
 
-        <!-- Ilustrasi SVG Dapur Nusantara Ramah Anak -->
-        <div style="margin: 6px auto 14px; max-width: 170px;">
-          <svg viewBox="0 0 180 130" width="100%" aria-hidden="true">
-            <ellipse cx="90" cy="116" rx="68" ry="10" fill="#EAD7B7" />
-            <!-- Belanga / Panci -->
-            <path d="M40 62 Q40 110 90 110 Q140 110 140 62 Z" fill="#EE835D" stroke="#4A3222" stroke-width="4" />
-            <rect x="33" y="54" width="114" height="14" rx="7" fill="#F4C44E" stroke="#4A3222" stroke-width="4" />
-            <!-- Pegangan panci -->
-            <path d="M35 66 Q20 66 20 76 Q20 84 37 84" fill="none" stroke="#4A3222" stroke-width="4" stroke-linecap="round" />
-            <path d="M145 66 Q160 66 160 76 Q160 84 143 84" fill="none" stroke="#4A3222" stroke-width="4" stroke-linecap="round" />
-            <!-- Sendok kayu -->
-            <line x1="115" y1="22" x2="100" y2="54" stroke="#A66E38" stroke-width="6" stroke-linecap="round" />
-            <ellipse cx="118" cy="20" rx="9" ry="12" transform="rotate(24 118 20)" fill="#C98A4B" stroke="#4A3222" stroke-width="3" />
-            <!-- Daun pandan -->
-            <path d="M55 54 Q45 24 68 18 Q72 38 66 54 Z" fill="#8FD1AE" stroke="#3B8C63" stroke-width="3" />
-            <!-- Uap hangat -->
-            <path d="M74 42 Q68 32 75 22" fill="none" stroke="#F4C44E" stroke-width="4" stroke-linecap="round" />
-            <path d="M92 38 Q98 28 91 18" fill="none" stroke="#EE835D" stroke-width="4" stroke-linecap="round" />
-            <!-- Wajah ceria pada panci -->
-            <circle cx="74" cy="82" r="4" fill="#4A3222" />
-            <circle cx="106" cy="82" r="4" fill="#4A3222" />
-            <path d="M82 90 Q90 98 98 90" fill="none" stroke="#4A3222" stroke-width="3.5" stroke-linecap="round" />
-          </svg>
+          <h1 class="home-title">
+            Petualangan <span>Resep Warisan Daerahku</span>
+          </h1>
+          <p class="home-desc">
+            Belajar teks prosedur, kalimat perintah efektif, kosakata memasak, dan pemahaman bacaan dengan cara seru bersama kuliner Nusantara!
+          </p>
+
+          <div class="kuliner-showcase">
+            <span class="food-chip">🥩 Rendang</span>
+            <span class="food-chip">🍲 Gudeg</span>
+            <span class="food-chip">🥣 Papeda</span>
+            <span class="food-chip">🍗 Ayam Betutu</span>
+            <span class="food-chip">🍜 Soto Banjar</span>
+            <span class="food-chip">🟢 Klepon</span>
+          </div>
         </div>
 
-        <h1 class="welcome-title">
-          Petualangan <span>Resep Warisan Daerahku</span>
-        </h1>
-        <p class="welcome-subtitle">
-          Ayo berpetualang mengenal teks prosedur, kosakata memasak, dan kalimat efektif sambil menjelajahi kuliner lezat dari seluruh Nusantara!
-        </p>
-
-        <div class="kuliner-showcase">
-          <span class="food-chip">🥩 Rendang</span>
-          <span class="food-chip">🍲 Gudeg</span>
-          <span class="food-chip">🥣 Papeda</span>
-          <span class="food-chip">🍗 Ayam Betutu</span>
-          <span class="food-chip">🍜 Soto Banjar</span>
-          <span class="food-chip">🟢 Klepon</span>
-        </div>
-
-        <form class="name-form" id="welcome-form" novalidate>
-          <label for="student-name-input">Siapa nama Koki Cilik hari ini?</label>
+        <div class="hero-name-panel">
+          <div style="font-size: 2.3rem; margin-bottom: 4px;" aria-hidden="true">👩‍🍳</div>
+          <label for="student-name-input">Nama Koki Cilik</label>
           <input
             type="text"
             id="student-name-input"
@@ -1254,20 +2047,247 @@
             maxlength="32"
             autocomplete="off"
           />
-          <div class="input-error" id="name-error"></div>
-          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px; font-size: 1.15rem;">
-            🍳 Mulai Bermain
-          </button>
-        </form>
+          <div class="name-status-hint" id="name-status-hint">
+            Namamu akan tampil di papan skor &amp; sertifikat!
+          </div>
+        </div>
+      </div>
+
+      <h2 class="home-menu-heading">✨ Pilih Menu Belajar &amp; Bermain</h2>
+      <div class="home-nav-grid">
+        <!-- 1. Petunjuk Penggunaan -->
+        <button type="button" class="nav-card nav-card-guide" id="home-btn-guide">
+          <div>
+            <div class="nav-card-top">
+              <div class="nav-big-icon" aria-hidden="true">🧭</div>
+              <span class="nav-num-badge">1</span>
+            </div>
+            <h3 style="margin-top: 12px;">1. Petunjuk Penggunaan</h3>
+            <p>Panduan langkah demi langkah cara belajar, bermain game, dan aturan poin nilai.</p>
+          </div>
+          <span class="nav-cta">Buka Panduan ➜</span>
+        </button>
+
+        <!-- 2. CP & TP -->
+        <button type="button" class="nav-card nav-card-cptp" id="home-btn-cptp">
+          <div>
+            <div class="nav-card-top">
+              <div class="nav-big-icon" aria-hidden="true">🎯</div>
+              <span class="nav-num-badge">2</span>
+            </div>
+            <h3 style="margin-top: 12px;">2. CP &amp; TP</h3>
+            <p>Capaian Pembelajaran dan Tujuan Pembelajaran Bahasa Indonesia Kelas 4 SD.</p>
+          </div>
+          <span class="nav-cta">Lihat CP &amp; TP ➜</span>
+        </button>
+
+        <!-- 3. Materi -->
+        <button type="button" class="nav-card nav-card-materi" id="home-btn-materi">
+          <div>
+            <div class="nav-card-top">
+              <div class="nav-big-icon" aria-hidden="true">📚</div>
+              <span class="nav-num-badge">3</span>
+            </div>
+            <h3 style="margin-top: 12px;">3. Materi</h3>
+            <p>Ringkasan materi teks prosedur, kata perintah, tanda baca, &amp; kosakata kuliner.</p>
+          </div>
+          <span class="nav-cta">Pelajari Materi ➜</span>
+        </button>
+
+        <!-- 4. Games (Menonjol) -->
+        <button type="button" class="nav-card nav-card-games" id="home-btn-games">
+          <span class="games-sparkle-pill">MULAI MAIN!</span>
+          <div>
+            <div class="nav-card-top">
+              <div class="nav-big-icon" aria-hidden="true">🎮</div>
+              <span class="nav-num-badge">4</span>
+            </div>
+            <h3 style="margin-top: 12px;">4. Games</h3>
+            <p>Jelajahi 5 misi seru Dapur Nusantara, kumpulkan poin, dan raih nilai akhirmu!</p>
+          </div>
+          <span class="nav-cta">Mainkan Sekarang ➜</span>
+        </button>
       </div>
     </section>
 
-    <!-- 2. MENU UTAMA (PETA DAPUR NUSANTARA) -->
+    <!-- ======================================================
+         HALAMAN 1: PETUNJUK PENGGUNAAN
+    ======================================================= -->
+    <section id="screen-guide" class="screen">
+      <div class="recipe-card">
+        <div class="page-header-bar">
+          <div class="page-title-group">
+            <h2>🧭 Petunjuk Penggunaan Media</h2>
+            <p>Ikuti langkah-langkah berikut agar belajarmu lancar dan menyenangkan!</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-go-home">🏠 Kembali ke Beranda</button>
+        </div>
+
+        <div class="steps-guide-list">
+          <article class="guide-step-card">
+            <div class="guide-step-icon" aria-hidden="true">✍️</div>
+            <div>
+              <span class="guide-step-tag">Step 1</span>
+              <h3>Isi Nama Koki Cilik di Beranda</h3>
+              <p>Ketik nama lengkap atau nama panggilanmu pada kolom nama di halaman Beranda. Jika belum diisi, sistem akan menamaimu <strong>"Koki Cilik"</strong> dan kamu tetap bisa mengubahnya kapan saja.</p>
+            </div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="guide-step-icon" aria-hidden="true">🎯</div>
+            <div>
+              <span class="guide-step-tag">Step 2</span>
+              <h3>Baca CP &amp; TP serta Materi Singkat</h3>
+              <p>Sebelum bermain, buka menu <strong>2. CP &amp; TP</strong> untuk mengetahui target belajar, lalu baca 5 kartu visual di menu <strong>3. Materi</strong> agar lebih siap menjawab setiap tantangan.</p>
+            </div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="guide-step-icon" aria-hidden="true">🗺️</div>
+            <div>
+              <span class="guide-step-tag">Step 3</span>
+              <h3>Pilih Misi di Menu Games (Peta Dapur Nusantara)</h3>
+              <p>Masuk ke menu <strong>4. Games</strong>, lalu pilih Misi 1 hingga Misi 5 secara bebas atau berurutan. Kamu dapat mengulang misi kapan pun untuk memperbaiki skor terbaikmu.</p>
+            </div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="guide-step-icon" aria-hidden="true">🧩</div>
+            <div>
+              <span class="guide-step-tag">Step 4</span>
+              <h3>Cara Menjawab Soal di Setiap Misi</h3>
+              <div class="guide-rule-grid">
+                <div class="rule-pill-card"><strong>Misi 1 (Susun Kata):</strong> Klik kata atau seret ke kotak jawaban, lalu tekan <em>Periksa Kalimat</em>.</div>
+                <div class="rule-pill-card"><strong>Misi 2 (Puzzle Langkah):</strong> Gunakan tombol panah ▲/▼ atau seret kartu untuk mengurutkan 1–4.</div>
+                <div class="rule-pill-card"><strong>Misi 3 (Mencocokkan):</strong> Klik satu kartu kiri dan pasangannya yang cocok di kanan.</div>
+                <div class="rule-pill-card"><strong>Misi 4 &amp; 5 (Kuis &amp; Cerita):</strong> Baca pertanyaan dengan cermat, lalu klik pilihan A, B, C, atau D.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="guide-step-card">
+            <div class="guide-step-icon" aria-hidden="true">🏆</div>
+            <div>
+              <span class="guide-step-tag">Step 5</span>
+              <h3>Aturan Poin, Bintang, dan Nilai Akhir (0–100)</h3>
+              <p>Setiap misi memiliki skor maksimal <strong>100 poin</strong> (total maksimal <strong>500 poin</strong> untuk 5 misi). Bintang misi diberikan berdasarkan skormu: ⭐⭐⭐ (&ge;85), ⭐⭐ (60–84), dan ⭐ (1–59). Di layar Hasil Akhir, sistem menghitung <strong>Nilai Akhir otomatis skala 0–100</strong> dari rata-rata kelima misi beserta predikatmu!</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-outline btn-go-home">🏠 Kembali ke Home</button>
+          <button type="button" class="btn btn-secondary" id="guide-to-cptp">🎯 Lanjut ke CP &amp; TP</button>
+          <button type="button" class="btn btn-primary" id="guide-to-games">🎮 Langsung ke Games</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         HALAMAN 2: CP & TP
+    ======================================================= -->
+    <section id="screen-cptp" class="screen">
+      <div class="recipe-card">
+        <div class="page-header-bar">
+          <div class="page-title-group">
+            <h2>🎯 Capaian &amp; Tujuan Pembelajaran</h2>
+            <p>Bahasa Indonesia Kelas 4 SD (Fase B) — Tema Resep Warisan Daerahku</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-go-home">🏠 Kembali ke Beranda</button>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Filter CP dan TP">
+          <button type="button" class="tab-btn active" data-cptp-tab="all">📋 Tampilkan Keduanya</button>
+          <button type="button" class="tab-btn" data-cptp-tab="cp">📘 Capaian Pembelajaran (CP)</button>
+          <button type="button" class="tab-btn" data-cptp-tab="tp">🎯 Tujuan Pembelajaran (TP)</button>
+        </div>
+
+        <div class="cptp-grid">
+          <article class="cptp-card cp-theme" id="card-cp">
+            <span class="cptp-badge">📘 Capaian Pembelajaran (CP) • Fase B</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 10px;">
+              Elemen Membaca, Memirsa, dan Menulis Teks Prosedur &amp; Informasi
+            </h3>
+            <p style="margin-bottom: 10px; color: var(--cocoa-soft);">
+              Peserta didik mampu memahami pesan, gagasan pokok, serta informasi tersurat dari teks narasi dan teks prosedur sederhana bertema kuliner Nusantara. Peserta didik juga mampu memaknai kosakata baru dari teks yang dibaca atau tayangan yang dipirsa.
+            </p>
+            <p style="color: var(--cocoa-soft);">
+              Pada keterampilan menulis dan kebahasaan, peserta didik mampu menyusun kalimat perintah dan langkah-langkah prosedur secara runtut, menggunakan kalimat efektif, kata depan (<em>di, ke, dari</em>), serta tanda baca yang tepat sesuai kaidah Bahasa Indonesia.
+            </p>
+          </article>
+
+          <article class="cptp-card tp-theme" id="card-tp">
+            <span class="cptp-badge">🎯 Tujuan Pembelajaran (TP)</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 12px;">
+              Setelah mempelajari materi dan menyelesaikan 5 misi permainan, siswa diharapkan mampu:
+            </h3>
+            <ul class="tp-list">
+              <li class="tp-item">
+                <span class="tp-num">1</span>
+                <span>Menyusun kata acak menjadi kalimat perintah langkah-langkah resep yang efektif dan sesuai struktur Bahasa Indonesia.</span>
+              </li>
+              <li class="tp-item">
+                <span class="tp-num">2</span>
+                <span>Mengurutkan tahapan pembuatan makanan tradisional Nusantara secara runtut menjadi teks prosedur yang padu.</span>
+              </li>
+              <li class="tp-item">
+                <span class="tp-num">3</span>
+                <span>Mengidentifikasi nama makanan warisan daerah beserta asal daerah dan bahan utama pembuatnya.</span>
+              </li>
+              <li class="tp-item">
+                <span class="tp-num">4</span>
+                <span>Menjelaskan makna kata kerja aktif memasak serta menggunakan tanda baca koma, titik, dan kata depan dengan benar.</span>
+              </li>
+              <li class="tp-item">
+                <span class="tp-num">5</span>
+                <span>Menentukan ide pokok dan menjawab pertanyaan pemahaman berdasarkan isi teks bacaan cerita resep tradisional.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-outline btn-go-home">🏠 Kembali ke Home</button>
+          <button type="button" class="btn btn-pandan" id="cptp-to-materi">📚 Lanjut ke Materi ➜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         HALAMAN 3: MATERI INTERAKTIF
+    ======================================================= -->
+    <section id="screen-material" class="screen">
+      <div class="recipe-card">
+        <div class="page-header-bar">
+          <div class="page-title-group">
+            <h2>📚 Materi: Rahasia Teks Resep Nusantara</h2>
+            <p>Pilih topik atau klik tombol panah untuk membaca kartu materi secara berurutan!</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-go-home">🏠 Kembali ke Beranda</button>
+        </div>
+
+        <div class="materi-pills" id="materi-pills"></div>
+        <div id="materi-stage"></div>
+
+        <div class="action-row" style="justify-content: space-between; margin-top: 8px;">
+          <button type="button" class="btn btn-outline" id="materi-prev-btn">◀ Sebelumnya</button>
+          <div class="action-row">
+            <button type="button" class="btn btn-outline btn-go-home">🏠 Home</button>
+            <button type="button" class="btn btn-primary" id="materi-to-games-btn">🎮 Mulai Main Games</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="materi-next-btn">Berikutnya ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         HALAMAN 4A: PETA DAPUR NUSANTARA (PILIH MISI GAMES)
+    ======================================================= -->
     <section id="screen-map" class="screen">
       <div class="map-header">
         <div class="map-greeting">
           <h2>🗺️ Peta Dapur Nusantara</h2>
-          <p>Halo, <strong id="map-student-name">Koki Cilik</strong>! Pilih misi secara bebas atau selesaikan berurutan dari 1 hingga 5.</p>
+          <p>Halo, <strong id="map-student-name">Koki Cilik</strong>! Pilih salah satu dari 5 misi atau selesaikan semua untuk melihat Nilai Akhirmu.</p>
         </div>
         <div class="map-stats">
           <div class="stat-box">
@@ -1275,8 +2295,12 @@
             <div class="stat-value"><span id="map-done-count">0</span> / 5</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Total Skor</div>
+            <div class="stat-label">Total Poin</div>
             <div class="stat-value" id="map-total-score">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Nilai (0–100)</div>
+            <div class="stat-value" id="map-avg-grade" style="color: var(--pandan-dark);">0</div>
           </div>
         </div>
       </div>
@@ -1287,17 +2311,19 @@
 
       <div class="missions-grid" id="missions-grid"></div>
 
-      <div class="map-bottom-actions">
+      <div class="action-row">
         <button type="button" class="btn btn-pandan" id="btn-open-certificate">
-          🏆 Lihat Sertifikat Koki Cilik
+          🏆 Lihat Hasil Akhir &amp; Sertifikat
         </button>
-        <button type="button" class="btn btn-outline" id="btn-change-name">
-          ✏️ Ganti Nama Siswa
+        <button type="button" class="btn btn-outline btn-go-home">
+          🏠 Kembali ke Beranda
         </button>
       </div>
     </section>
 
-    <!-- 3. MISSION PLAY SCREEN -->
+    <!-- ======================================================
+         HALAMAN 4B: MISSION PLAY SCREEN (WITH REAL-TIME HUD)
+    ======================================================= -->
     <section id="screen-mission" class="screen">
       <div class="recipe-card">
         <div class="mission-topbar">
@@ -1305,12 +2331,43 @@
             <h2 id="play-mission-title">Misi</h2>
             <p id="play-mission-subtitle">Deskripsi misi</p>
           </div>
-          <div class="question-progress" id="play-question-counter">Soal 1 / 4</div>
+          <div class="action-row">
+            <button type="button" class="btn btn-outline" id="btn-mission-to-map" style="padding: 8px 14px; min-height: 40px; font-size: 0.9rem;">
+              🗺️ Peta Misi
+            </button>
+            <button type="button" class="btn btn-outline btn-go-home" style="padding: 8px 14px; min-height: 40px; font-size: 0.9rem;">
+              🏠 Beranda
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Game HUD -->
+        <div class="game-hud">
+          <div class="hud-progress-col">
+            <div class="hud-progress-label">
+              <span>Progres Permainan</span>
+              <span id="play-question-counter">Soal 1 / 4</span>
+            </div>
+            <div class="hud-progress-track">
+              <div class="hud-progress-bar" id="mission-progress-bar"></div>
+            </div>
+          </div>
+
+          <div class="hud-score-pill">
+            <small>Poin Misi Ini</small>
+            <strong id="hud-mission-score">0</strong>
+            <span class="points-popup" id="hud-points-popup">+25</span>
+          </div>
+
+          <div class="hud-score-pill" style="border-color: var(--pandan);">
+            <small>Total Poin</small>
+            <strong id="hud-total-score" style="color: var(--pandan-dark);">0</strong>
+          </div>
         </div>
 
         <div class="instruction-box" id="play-instruction"></div>
 
-        <!-- Dynamic Game Area -->
+        <!-- Dynamic Game Stage -->
         <div id="game-stage"></div>
 
         <!-- Immediate Feedback -->
@@ -1321,25 +2378,34 @@
       </div>
     </section>
 
-    <!-- 4. CERTIFICATE SCREEN -->
+    <!-- ======================================================
+         HALAMAN 4C: HASIL AKHIR & SERTIFIKAT KOKI CILIK
+    ======================================================= -->
     <section id="screen-certificate" class="screen">
       <div class="certificate-wrapper">
         <div class="cert-seal" id="cert-seal" aria-hidden="true">🏅</div>
-        <div class="cert-subtitle">Piagam Penghargaan Literasi Kuliner Nusantara</div>
-        <h2 class="cert-title">Sertifikat Koki Cilik</h2>
-        <p style="font-size: 1.05rem; color: var(--cocoa-soft);">Diberikan dengan bangga kepada:</p>
+        <div class="cert-subtitle">Piagam Penghargaan Literasi Kuliner Nusantara • Undiksha</div>
+        <h2 class="cert-title">Hasil Akhir &amp; Sertifikat Koki Cilik</h2>
+        <p style="font-size: 1.02rem; color: var(--cocoa-soft);">Diberikan dengan bangga kepada:</p>
 
-        <div class="cert-student-name" id="cert-student-name">Nama Siswa</div>
+        <div class="cert-student-name" id="cert-student-name">Koki Cilik</div>
 
-        <p style="font-size: 1.05rem; max-width: 620px; margin: 4px auto;">
-          Telah menyelesaikan petualangan <strong>Resep Warisan Daerahku</strong> dengan total perolehan skor:
-        </p>
-
-        <div style="font-family: var(--font-display); font-size: 2.3rem; color: var(--terracotta-dark); margin: 8px 0;">
-          <span id="cert-total-score">0</span> <span style="font-size: 1.2rem; color: var(--cocoa-soft);">/ 500 Poin</span>
+        <div class="final-score-grid">
+          <div class="final-score-card">
+            <small>Total Poin Terkumpul</small>
+            <strong><span id="cert-total-score">0</span> <span style="font-size: 1.05rem; color: var(--cocoa-soft);">/ 500</span></strong>
+          </div>
+          <div class="final-score-card grade-highlight">
+            <small>Nilai Akhir (Skala 0–100)</small>
+            <strong id="cert-final-grade">0</strong>
+          </div>
         </div>
 
         <div class="predikat-badge" id="cert-predikat">Koki Pemula</div>
+
+        <div class="motivation-box" id="cert-motivation">
+          Ayo selesaikan semua misi di Peta Dapur Nusantara untuk meraih nilai terbaik!
+        </div>
 
         <div class="cert-breakdown" id="cert-breakdown"></div>
 
@@ -1348,12 +2414,86 @@
             🔄 Main Lagi
           </button>
           <button type="button" class="btn btn-secondary" id="btn-cert-to-map">
-            🗺️ Kembali ke Peta Dapur
+            🗺️ Pilih Misi di Peta
+          </button>
+          <button type="button" class="btn btn-outline btn-go-home">
+            🏠 Kembali ke Home
           </button>
         </div>
       </div>
     </section>
+
+    <!-- ======================================================
+         HALAMAN PROFIL PEMBUAT
+    ======================================================= -->
+    <section id="screen-profile" class="screen">
+      <div class="recipe-card">
+        <div class="page-header-bar">
+          <div class="page-title-group">
+            <h2>👩‍🏫 Profil Pembuat Media Pembelajaran</h2>
+            <p>Informasi pengembang dan identitas akademik media interaktif.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-go-home">🏠 Kembali ke Beranda</button>
+        </div>
+
+        <div class="profile-card-layout">
+          <div class="profile-avatar-box">
+            <img
+              src="logo-undiksha.png"
+              alt="Logo Undiksha"
+              style="width: 100%; height: 100%; object-fit: contain;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <div style="display: none; font-family: var(--font-display); color: var(--undiksha-blue); text-align: center;">
+              🏛️<br>UNDIKSHA
+            </div>
+          </div>
+          <div>
+            <span class="univ-badge" style="margin-bottom: 8px;">Universitas Pendidikan Ganesha (Undiksha)</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 4px;">
+              Media Pembelajaran Interaktif Bahasa Indonesia
+            </h3>
+            <p style="color: var(--cocoa-soft);">
+              Dikembangkan sebagai media belajar digital bertema <strong>"Resep Warisan Daerahku"</strong> untuk membantu siswa kelas 4 SD memahami teks prosedur, kosakata kuliner Nusantara, dan kalimat efektif secara menyenangkan.
+            </p>
+
+            <div class="profile-info-grid">
+              <div class="profile-item">
+                <small>Institusi</small>
+                <strong>Universitas Pendidikan Ganesha</strong>
+              </div>
+              <div class="profile-item">
+                <small>Mata Pelajaran &amp; Kelas</small>
+                <strong>Bahasa Indonesia • Kelas 4 SD (Fase B)</strong>
+              </div>
+              <div class="profile-item">
+                <small>Tema Pembelajaran</small>
+                <strong>Resep Warisan Daerahku (Kuliner Nusantara)</strong>
+              </div>
+              <div class="profile-item">
+                <small>Pengembang</small>
+                <strong>Tim Pengembang Media PGSD / Undiksha</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary btn-go-home">🏠 Kembali ke Beranda</button>
+          <button type="button" class="btn btn-pandan" id="profile-to-games">🎮 Masuk ke Games</button>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>🏛️ Universitas Pendidikan Ganesha • Media Pembelajaran Bahasa Indonesia Kelas 4 SD</span>
+      <button type="button" class="btn-icon" id="footer-btn-profile" style="padding: 5px 12px; font-size: 0.85rem;">
+        👩‍🏫 Profil Pembuat
+      </button>
+    </div>
+  </footer>
 
   <script>
     (() => {
@@ -1411,22 +2551,22 @@
         }
 
         playCorrect() {
-          this.playTone(523.25, 0.0, 0.13, 'triangle', 0.15); // C5
-          this.playTone(659.25, 0.09, 0.14, 'triangle', 0.15); // E5
-          this.playTone(783.99, 0.18, 0.22, 'triangle', 0.16); // G5
+          this.playTone(523.25, 0.0, 0.13, 'triangle', 0.15);
+          this.playTone(659.25, 0.09, 0.14, 'triangle', 0.15);
+          this.playTone(783.99, 0.18, 0.22, 'triangle', 0.16);
         }
 
         playWrong() {
-          this.playTone(349.23, 0.0, 0.14, 'sine', 0.12); // F4
-          this.playTone(293.66, 0.12, 0.20, 'sine', 0.12); // D4
+          this.playTone(349.23, 0.0, 0.14, 'sine', 0.12);
+          this.playTone(293.66, 0.12, 0.20, 'sine', 0.12);
         }
 
         playFanfare() {
           const notes = [
-            { f: 523.25, t: 0.0, d: 0.14 },  // C5
-            { f: 659.25, t: 0.11, d: 0.14 }, // E5
-            { f: 783.99, t: 0.22, d: 0.14 }, // G5
-            { f: 1046.5, t: 0.34, d: 0.38 }  // C6
+            { f: 523.25, t: 0.0, d: 0.14 },
+            { f: 659.25, t: 0.11, d: 0.14 },
+            { f: 783.99, t: 0.22, d: 0.14 },
+            { f: 1046.5, t: 0.34, d: 0.38 }
           ];
           notes.forEach(n => this.playTone(n.f, n.t, n.d, 'triangle', 0.16));
         }
@@ -1450,7 +2590,7 @@
       resizeConfetti();
 
       function launchConfetti(durationMs = 3400) {
-        const colors = ['#F4C44E', '#EE835D', '#8FD1AE', '#3B8C63', '#D45D35', '#FFE07D'];
+        const colors = ['#F4C44E', '#F0855E', '#86CEA8', '#2F855A', '#D65B31', '#1D4E89'];
         confettiPieces = Array.from({ length: 95 }, () => ({
           x: Math.random() * confettiCanvas.width,
           y: -20 - Math.random() * 240,
@@ -1497,7 +2637,73 @@
       }
 
       /* ==========================================================
-         3. KONTEN PEMBELAJARAN (5 MISI LENGKAP)
+         3. KONTEN MATERI INTERAKTIF (5 SLIDE)
+      ========================================================== */
+      const MATERI_SLIDES = [
+        {
+          tabLabel: '1. Teks Prosedur',
+          icon: '📜',
+          title: 'Apa Itu Teks Prosedur Resep?',
+          intro: 'Teks prosedur adalah teks yang berisi langkah-langkah atau tahapan untuk melakukan atau membuat sesuatu secara berurutan agar berhasil.',
+          cards: [
+            { title: '1. Judul Resep', desc: 'Menyebutkan nama makanan yang akan dibuat, misalnya "Cara Membuat Klepon Gula Merah".' },
+            { title: '2. Alat & Bahan', desc: 'Menyebutkan bahan makanan beserta takarannya (gram, sendok, mililiter) serta alat masak.' },
+            { title: '3. Langkah-langkah', desc: 'Urutan kerja dari persiapan, memasak, hingga penyajian yang harus dilakukan berurutan.' }
+          ],
+          example: 'Contoh nyata: Saat membuat Papeda khas Papua, tepung sagu harus dilarutkan dengan air dingin dahulu sebelum disiram air mendidih agar tidak menggumpal!'
+        },
+        {
+          tabLabel: '2. Kalimat Perintah',
+          icon: '💬',
+          title: 'Kalimat Perintah & Kalimat Efektif',
+          intro: 'Setiap langkah dalam resep biasanya menggunakan kalimat perintah yang singkat, jelas, dan langsung pada tindakan.',
+          cards: [
+            { title: 'Kata Kerja Perintah', desc: 'Diawali kata kerja aktif seperti Haluskan, Rebus, Tumis, Masukkan, Campurkan, atau Sajikan.' },
+            { title: 'Kalimat Efektif', desc: 'Tidak bertele-tele dan mudah dipahami, contoh: "Rebus santan hingga mendidih sambil terus diaduk."' },
+            { title: 'Tanda Baca Akhir', desc: 'Kalimat perintah di buku resep umumnya diakhiri tanda titik (.) atau tanda seru (!) untuk penekanan.' }
+          ],
+          example: 'Contoh: "Haluskan bawang merah dan bawang putih dengan ulekan." → Jelas tindakannya, bahannya, dan alatnya!'
+        },
+        {
+          tabLabel: '3. Kosakata Memasak',
+          icon: '🍳',
+          title: 'Kosakata Kuliner Warisan Nusantara',
+          intro: 'Yuk kenali arti kata kerja memasak yang sering muncul di resep masakan tradisional Indonesia!',
+          cards: [
+            { title: 'Menumis', desc: 'Menggoreng bahan atau bumbu sebentar dengan sedikit minyak sambil diaduk hingga harum (misal bumbu Soto Banjar).' },
+            { title: 'Mengukus', desc: 'Memasak makanan menggunakan uap air panas di dalam dandang atau panci tertutup.' },
+            { title: 'Memarut & Melumuri', desc: 'Memarut adalah mengikis bahan (seperti kelapa untuk Klepon). Melumuri berarti mengolesi merata (seperti bumbu Ayam Betutu).' }
+          ],
+          example: 'Tahukah kamu? Rendang dari Sumatera Barat dimasak dengan cara merebus daging dalam santan dan rempah hingga mengering dan berwarna cokelat gelap.'
+        },
+        {
+          tabLabel: '4. Kata Depan & Tanda Baca',
+          icon: '✍️',
+          title: 'Kata Depan (di, ke, dari) & Tanda Koma',
+          intro: 'Penulisan kata depan dan tanda baca yang benar membuat teks resep rapi dan tidak membingungkan pembaca.',
+          cards: [
+            { title: 'Kata Depan (Dipisah)', desc: 'Kata "di" dan "ke" yang menunjukkan tempat/arah ditulis TERPISAH. Contoh: "di atas piring", "ke dalam panci".' },
+            { title: 'Imbuhan di- (Digabung)', desc: 'Jika diikuti kata kerja pasif, "di-" ditulis SERANGKAI. Contoh: "diaduk", "direbus", "disajikan".' },
+            { title: 'Tanda Koma (,) Perincian', desc: 'Digunakan memisahkan unsur lebih dari dua, misalnya: "Siapkan kunyit, jahe, serai, dan daun salam."' }
+          ],
+          example: 'Ingat triknya: "di atas" (tempat → dipisah), sedangkan "diaduk" (tindakan/kata kerja → digabung)!'
+        },
+        {
+          tabLabel: '5. Membaca Bacaan Resep',
+          icon: '📖',
+          title: 'Memahami Ide Pokok & Informasi Tersurat',
+          intro: 'Saat membaca cerita resep seperti Buku Resep Nenek, perhatikan pesan utama dan rincian penting di setiap kalimat.',
+          cards: [
+            { title: 'Ide Pokok Paragraf', desc: 'Inti atau topik utama yang dibahas dalam seluruh bacaan, biasanya tampak dari kalimat pertama dan kalimat penjelas.' },
+            { title: 'Informasi Tersurat', desc: 'Fakta yang tertulis jelas di teks, seperti jumlah bahan (1 kg nangka muda) atau lama memasak (tiga jam).' },
+            { title: 'Hubungan Sebab-Akibat', desc: 'Kata "agar" atau "supaya" menjelaskan alasan suatu langkah dilakukan (misalnya api kecil agar bumbu meresap).' }
+          ],
+          example: 'Siap menguji pemahamanmu? Klik tombol "Mulai Main Games" di bawah ini untuk memulai petualangan 5 misi!'
+        }
+      ];
+
+      /* ==========================================================
+         4. KONTEN PEMBELAJARAN GAMES (5 MISI LENGKAP — TIDAK DIUBAH)
       ========================================================== */
       const MISSIONS_META = [
         {
@@ -1736,11 +2942,12 @@
       ];
 
       /* ==========================================================
-         4. APPLICATION STATE & HELPERS
+         5. APPLICATION STATE & HELPERS
       ========================================================== */
       const state = {
         studentName: '',
         activeMissionId: null,
+        activeMaterIndex: 0,
         missions: {
           1: { completed: false, score: 0, stars: 0 },
           2: { completed: false, score: 0, stars: 0 },
@@ -1749,6 +2956,10 @@
           5: { completed: false, score: 0, stars: 0 }
         }
       };
+
+      function getStudentDisplayName() {
+        return state.studentName && state.studentName.trim() ? state.studentName.trim() : 'Koki Cilik';
+      }
 
       function calcStars(score) {
         if (score >= 85) return 3;
@@ -1771,6 +2982,10 @@
         return Object.values(state.missions).reduce((acc, m) => acc + m.score, 0);
       }
 
+      function getFinalGrade() {
+        return Math.round(getTotalScore() / 5);
+      }
+
       function getCompletedCount() {
         return Object.values(state.missions).filter(m => m.completed).length;
       }
@@ -1784,7 +2999,6 @@
         return copy;
       }
 
-      // Ensure puzzle doesn't start already solved
       function shuffleNotEqualOrder(length) {
         const orig = Array.from({ length }, (_, i) => i);
         let shuffled = shuffleArray(orig);
@@ -1797,31 +3011,73 @@
       }
 
       /* ==========================================================
-         5. NAVIGATION & UI ELEMENTS
+         6. NAVIGATION & HUD POPUP ANIMATIONS
       ========================================================== */
       const screens = {
-        welcome: document.getElementById('screen-welcome'),
+        home: document.getElementById('screen-home'),
+        guide: document.getElementById('screen-guide'),
+        cptp: document.getElementById('screen-cptp'),
+        material: document.getElementById('screen-material'),
         map: document.getElementById('screen-map'),
         mission: document.getElementById('screen-mission'),
-        certificate: document.getElementById('screen-certificate')
+        certificate: document.getElementById('screen-certificate'),
+        profile: document.getElementById('screen-profile')
       };
 
-      const headerScorePill = document.getElementById('header-score-pill');
       const headerTotalScore = document.getElementById('header-total-score');
-      const btnBackMap = document.getElementById('btn-back-map');
+      const headerPointsPopup = document.getElementById('header-points-popup');
+      const btnNavHome = document.getElementById('btn-nav-home');
       const btnSoundToggle = document.getElementById('btn-sound-toggle');
+
+      const hudMissionScore = document.getElementById('hud-mission-score');
+      const hudTotalScore = document.getElementById('hud-total-score');
+      const hudPointsPopup = document.getElementById('hud-points-popup');
+      const missionProgressBar = document.getElementById('mission-progress-bar');
 
       function showScreen(name) {
         Object.values(screens).forEach(s => s.classList.remove('active'));
         screens[name].classList.add('active');
-
-        const isWelcome = name === 'welcome';
-        headerScorePill.style.display = isWelcome ? 'none' : 'inline-flex';
-        btnBackMap.style.display = (name === 'mission' || name === 'certificate') ? 'inline-flex' : 'none';
+        btnNavHome.style.display = name === 'home' ? 'none' : 'inline-flex';
         headerTotalScore.textContent = getTotalScore();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      function triggerPopupEl(el, text) {
+        el.textContent = text;
+        el.classList.remove('animate');
+        void el.offsetWidth;
+        el.classList.add('animate');
+      }
+
+      function updateMissionHUD(missionScore, stepCurrent, stepTotal) {
+        const roundedMission = Math.max(0, Math.round(missionScore));
+        hudMissionScore.textContent = roundedMission;
+
+        // Live total preview including current mission improvement over stored score
+        const mId = state.activeMissionId;
+        let previewTotal = getTotalScore();
+        if (mId && state.missions[mId]) {
+          const prev = state.missions[mId].score;
+          if (roundedMission > prev) {
+            previewTotal = previewTotal - prev + roundedMission;
+          }
+        }
+        hudTotalScore.textContent = previewTotal;
+        headerTotalScore.textContent = previewTotal;
+
+        const pct = stepTotal > 0 ? Math.min(100, Math.max(0, (stepCurrent / stepTotal) * 100)) : 0;
+        missionProgressBar.style.width = `${pct}%`;
+      }
+
+      function awardPointsPopup(pointsDelta, missionScoreAfter, stepCurrent, stepTotal) {
+        updateMissionHUD(missionScoreAfter, stepCurrent, stepTotal);
+        if (pointsDelta > 0) {
+          triggerPopupEl(hudPointsPopup, `+${Math.round(pointsDelta)} Poin!`);
+          triggerPopupEl(headerPointsPopup, `+${Math.round(pointsDelta)}`);
+        }
+      }
+
+      // Header & Footer Navigation
       btnSoundToggle.addEventListener('click', () => {
         sfx.muted = !sfx.muted;
         if (sfx.muted) {
@@ -1834,52 +3090,179 @@
         }
       });
 
-      btnBackMap.addEventListener('click', () => {
+      function goHome() {
+        sfx.playClick();
+        showScreen('home');
+      }
+
+      document.getElementById('nav-brand-home').addEventListener('click', goHome);
+      btnNavHome.addEventListener('click', goHome);
+      document.querySelectorAll('.btn-go-home').forEach(btn => {
+        btn.addEventListener('click', goHome);
+      });
+
+      function goProfile() {
+        sfx.playClick();
+        showScreen('profile');
+      }
+      document.getElementById('btn-nav-profile').addEventListener('click', goProfile);
+      document.getElementById('footer-btn-profile').addEventListener('click', goProfile);
+
+      /* ==========================================================
+         7. HOME / BERANDA INTERACTIONS
+      ========================================================== */
+      const nameInput = document.getElementById('student-name-input');
+      const nameStatusHint = document.getElementById('name-status-hint');
+
+      function syncNameFromInput() {
+        state.studentName = nameInput.value.trim();
+        nameStatusHint.textContent = state.studentName
+          ? `Halo, ${state.studentName}! Siap berpetualang!`
+          : 'Namamu akan tampil di papan skor & sertifikat!';
+      }
+      nameInput.addEventListener('input', syncNameFromInput);
+
+      document.getElementById('home-btn-guide').addEventListener('click', () => {
+        sfx.playClick();
+        showScreen('guide');
+      });
+
+      document.getElementById('home-btn-cptp').addEventListener('click', () => {
+        sfx.playClick();
+        showScreen('cptp');
+      });
+
+      document.getElementById('home-btn-materi').addEventListener('click', () => {
+        sfx.playClick();
+        renderMateri();
+        showScreen('material');
+      });
+
+      function openGamesMap() {
+        syncNameFromInput();
         sfx.playClick();
         renderMap();
         showScreen('map');
+      }
+
+      document.getElementById('home-btn-games').addEventListener('click', openGamesMap);
+      document.getElementById('guide-to-games').addEventListener('click', openGamesMap);
+      document.getElementById('materi-to-games-btn').addEventListener('click', openGamesMap);
+      document.getElementById('profile-to-games').addEventListener('click', openGamesMap);
+
+      document.getElementById('guide-to-cptp').addEventListener('click', () => {
+        sfx.playClick();
+        showScreen('cptp');
+      });
+
+      document.getElementById('cptp-to-materi').addEventListener('click', () => {
+        sfx.playClick();
+        renderMateri();
+        showScreen('material');
       });
 
       /* ==========================================================
-         6. WELCOME SCREEN LOGIC
+         8. CP & TP TABS LOGIC
       ========================================================== */
-      const welcomeForm = document.getElementById('welcome-form');
-      const nameInput = document.getElementById('student-name-input');
-      const nameError = document.getElementById('name-error');
+      const cptpTabBtns = document.querySelectorAll('[data-cptp-tab]');
+      const cardCp = document.getElementById('card-cp');
+      const cardTp = document.getElementById('card-tp');
 
-      welcomeForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const trimmed = nameInput.value.trim();
-        if (!trimmed) {
-          sfx.playWrong();
-          nameError.textContent = 'Tuliskan namamu dulu ya, Koki Cilik!';
-          nameInput.focus();
-          nameInput.classList.remove('shake');
-          void nameInput.offsetWidth;
-          nameInput.classList.add('shake');
-          return;
-        }
-        nameError.textContent = '';
-        state.studentName = trimmed;
-        sfx.playFanfare();
-        renderMap();
-        showScreen('map');
-      });
-
-      nameInput.addEventListener('input', () => {
-        if (nameError.textContent) nameError.textContent = '';
+      cptpTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sfx.playClick();
+          cptpTabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.dataset.cptpTab;
+          cardCp.style.display = (tab === 'all' || tab === 'cp') ? 'block' : 'none';
+          cardTp.style.display = (tab === 'all' || tab === 'tp') ? 'block' : 'none';
+        });
       });
 
       /* ==========================================================
-         7. PETA DAPUR NUSANTARA (MENU UTAMA)
+         9. MATERI INTERAKTIF SLIDER
+      ========================================================== */
+      const materiPillsEl = document.getElementById('materi-pills');
+      const materiStageEl = document.getElementById('materi-stage');
+      const materiPrevBtn = document.getElementById('materi-prev-btn');
+      const materiNextBtn = document.getElementById('materi-next-btn');
+
+      function renderMateri() {
+        const idx = state.activeMaterIndex;
+        const slide = MATERI_SLIDES[idx];
+
+        materiPillsEl.innerHTML = MATERI_SLIDES.map((s, i) => `
+          <button type="button" class="materi-pill-btn ${i === idx ? 'active' : ''}" data-materi-idx="${i}">
+            ${s.icon} ${s.tabLabel}
+          </button>
+        `).join('');
+
+        materiPillsEl.querySelectorAll('.materi-pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sfx.playClick();
+            state.activeMaterIndex = Number(btn.dataset.materiIdx);
+            renderMateri();
+          });
+        });
+
+        materiStageEl.innerHTML = `
+          <article class="materi-slide-card">
+            <div class="materi-slide-header">
+              <div class="materi-icon-box" aria-hidden="true">${slide.icon}</div>
+              <div>
+                <div style="font-size: 0.82rem; font-weight: 700; color: var(--terracotta-dark);">
+                  Kartu Materi ${idx + 1} dari ${MATERI_SLIDES.length}
+                </div>
+                <h3>${slide.title}</h3>
+              </div>
+            </div>
+            <p style="font-size: 1.03rem; color: var(--cocoa); margin-bottom: 10px;">${slide.intro}</p>
+            <div class="materi-points-grid">
+              ${slide.cards.map(c => `
+                <div class="materi-mini-card">
+                  <strong>${c.title}</strong>
+                  <span style="font-size: 0.94rem; color: var(--cocoa-soft);">${c.desc}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="materi-example-box">
+              <strong>💡 Tahukah Kamu / Contoh:</strong> ${slide.example}
+            </div>
+          </article>
+        `;
+
+        materiPrevBtn.disabled = idx === 0;
+        materiNextBtn.disabled = idx === MATERI_SLIDES.length - 1;
+      }
+
+      materiPrevBtn.addEventListener('click', () => {
+        if (state.activeMaterIndex > 0) {
+          sfx.playClick();
+          state.activeMaterIndex--;
+          renderMateri();
+        }
+      });
+
+      materiNextBtn.addEventListener('click', () => {
+        if (state.activeMaterIndex < MATERI_SLIDES.length - 1) {
+          sfx.playClick();
+          state.activeMaterIndex++;
+          renderMateri();
+        }
+      });
+
+      /* ==========================================================
+         10. PETA DAPUR NUSANTARA (MENU MISI GAMES)
       ========================================================== */
       function renderMap() {
-        document.getElementById('map-student-name').textContent = state.studentName;
+        document.getElementById('map-student-name').textContent = getStudentDisplayName();
         const doneCount = getCompletedCount();
         const totalScore = getTotalScore();
+        const avgGrade = getFinalGrade();
 
         document.getElementById('map-done-count').textContent = doneCount;
         document.getElementById('map-total-score').textContent = totalScore;
+        document.getElementById('map-avg-grade').textContent = avgGrade;
         headerTotalScore.textContent = totalScore;
         document.getElementById('map-progress-fill').style.width = `${(doneCount / 5) * 100}%`;
 
@@ -1920,20 +3303,20 @@
         });
       }
 
-      document.getElementById('btn-change-name').addEventListener('click', () => {
-        sfx.playClick();
-        nameInput.value = state.studentName;
-        showScreen('welcome');
-        nameInput.focus();
-      });
-
       document.getElementById('btn-open-certificate').addEventListener('click', () => {
         sfx.playClick();
         openCertificate();
       });
 
+      document.getElementById('btn-mission-to-map').addEventListener('click', () => {
+        sfx.playClick();
+        state.activeMissionId = null;
+        renderMap();
+        showScreen('map');
+      });
+
       /* ==========================================================
-         8. MISSION ENGINE & SHARED FEEDBACK
+         11. MISSION ENGINE & SHARED FEEDBACK
       ========================================================== */
       const playTitle = document.getElementById('play-mission-title');
       const playSubtitle = document.getElementById('play-mission-subtitle');
@@ -1996,7 +3379,7 @@
           score: Math.max(prev.score, finalScore),
           stars: Math.max(prev.stars, stars)
         };
-        headerTotalScore.textContent = getTotalScore();
+        updateMissionHUD(finalScore, 1, 1);
 
         clearFeedback();
         playCounter.textContent = 'Misi Selesai!';
@@ -2011,16 +3394,16 @@
             <h3>${stars >= 3 ? 'Luar Biasa, Koki Hebat!' : stars === 2 ? 'Kerja Bagus!' : 'Terus Berlatih Ya!'}</h3>
             <div class="summary-stars">${renderStarsHTML(stars)}</div>
             <p style="font-size: 1.15rem; font-weight: 700; color: var(--terracotta-dark); margin-bottom: 8px;">
-              Skor Misi Ini: ${finalScore} / 100
+              Skor Misi Ini: ${finalScore} / 100 Poin
             </p>
             <p style="color: var(--cocoa-soft); margin-bottom: 22px;">
               ${allDone
-                ? 'Semua 5 misi telah selesai! Ayo lihat Sertifikat Koki Cilik milikmu!'
+                ? 'Semua 5 misi telah selesai! Ayo lihat Nilai Akhir & Sertifikat Koki Cilik milikmu!'
                 : 'Yuk lanjutkan petualangan ke misi berikutnya di Peta Dapur Nusantara.'}
             </p>
             <div class="action-row">
               ${allDone
-                ? '<button type="button" class="btn btn-pandan" id="summary-cert-btn">🏆 Buka Sertifikat Koki Cilik</button>'
+                ? '<button type="button" class="btn btn-pandan" id="summary-cert-btn">🏆 Buka Hasil Akhir &amp; Sertifikat</button>'
                 : ''}
               <button type="button" class="btn btn-primary" id="summary-map-btn">🗺️ Kembali ke Peta Dapur</button>
               <button type="button" class="btn btn-outline" id="summary-retry-btn">🔄 Main Ulang Misi</button>
@@ -2036,6 +3419,7 @@
         }
         document.getElementById('summary-map-btn').addEventListener('click', () => {
           sfx.playClick();
+          state.activeMissionId = null;
           renderMap();
           showScreen('map');
         });
@@ -2046,7 +3430,7 @@
       }
 
       /* ==========================================================
-         MISI 1: SUSUN KATA (Klik Kata + Drag & Drop + Reset)
+         MISI 1: SUSUN KATA (4 Soal)
       ========================================================== */
       function runMission1() {
         let qIndex = 0;
@@ -2058,6 +3442,7 @@
           let locked = false;
 
           playCounter.textContent = `Soal ${qIndex + 1} / ${MISI_1_DATA.length}`;
+          updateMissionHUD(totalScore, qIndex, MISI_1_DATA.length);
           playInstruction.innerHTML = `${q.dish} — Klik kata-kata di bawah (atau seret) untuk menyusun kalimat langkah resep yang tepat!`;
           clearFeedback();
 
@@ -2091,7 +3476,6 @@
               </div>
             `;
 
-            // Click handlers
             gameStage.querySelectorAll('.word-chip').forEach(chip => {
               chip.addEventListener('click', () => {
                 if (locked) return;
@@ -2174,6 +3558,7 @@
                 const earned = tries === 0 ? 25 : 15;
                 totalScore += earned;
                 sfx.playCorrect();
+                awardPointsPopup(earned, totalScore, qIndex + 1, MISI_1_DATA.length);
                 renderBoard();
                 const nextBtn = makeActionBtn(
                   qIndex + 1 < MISI_1_DATA.length ? 'Soal Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
@@ -2197,7 +3582,6 @@
                   const revealBtn = makeActionBtn('Tampilkan Jawaban & Lanjut ➡️', 'btn-secondary', () => {
                     sfx.playClick();
                     locked = true;
-                    // Auto arrange tokens in right order
                     const remaining = [...tokens];
                     answerIds = q.words.map(w => {
                       const foundIdx = remaining.findIndex(t => t.text === w);
@@ -2205,6 +3589,7 @@
                       return picked.id;
                     });
                     bankIds = [];
+                    updateMissionHUD(totalScore, qIndex + 1, MISI_1_DATA.length);
                     renderBoard();
                     const nextBtn = makeActionBtn(
                       qIndex + 1 < MISI_1_DATA.length ? 'Soal Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
@@ -2233,7 +3618,7 @@
       }
 
       /* ==========================================================
-         MISI 2: PUZZLE LANGKAH RESEP (Naik/Turun + Drag & Drop)
+         MISI 2: PUZZLE LANGKAH RESEP (3 Resep x 4 Langkah)
       ========================================================== */
       function runMission2() {
         let rIndex = 0;
@@ -2248,6 +3633,7 @@
           let dragSrcIdx = null;
 
           playCounter.textContent = `Resep ${rIndex + 1} / ${MISI_2_DATA.length}`;
+          updateMissionHUD(earnedPoints, rIndex, MISI_2_DATA.length);
           playInstruction.textContent = 'Urutkan 4 potongan langkah resep ini dari nomor 1 sampai 4 menggunakan tombol panah atau seret kartunya!';
           clearFeedback();
 
@@ -2320,6 +3706,7 @@
                 const gained = tries === 0 ? maxPerRecipe : maxPerRecipe * 0.65;
                 earnedPoints += gained;
                 sfx.playCorrect();
+                awardPointsPopup(gained, earnedPoints, rIndex + 1, MISI_2_DATA.length);
                 renderPuzzle();
                 const nextBtn = makeActionBtn(
                   rIndex + 1 < MISI_2_DATA.length ? 'Resep Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
@@ -2331,7 +3718,7 @@
                     else finishMission(2, earnedPoints);
                   }
                 );
-                showFeedback('correct', `Hebat! Langkahmu runtut dan tepat! ${recipe.tip}`, nextBtn);
+                showFeedback('correct', `Hebat! Langkahmu runtut dan tepat! (+${Math.round(gained)} poin) ${recipe.tip}`, nextBtn);
               } else {
                 tries++;
                 sfx.playWrong();
@@ -2345,6 +3732,7 @@
                     sfx.playClick();
                     locked = true;
                     order = [0, 1, 2, 3];
+                    updateMissionHUD(earnedPoints, rIndex + 1, MISI_2_DATA.length);
                     renderPuzzle();
                     const nextBtn = makeActionBtn(
                       rIndex + 1 < MISI_2_DATA.length ? 'Resep Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
@@ -2378,10 +3766,14 @@
       function runMission3() {
         let roundIdx = 0;
         let mistakes = 0;
+        let totalMatched = 0;
+        const totalPairsAll = MISI_3_DATA.reduce((sum, r) => sum + r.pairs.length, 0);
+        let livePoints = 0;
 
         function loadRound() {
           const round = MISI_3_DATA[roundIdx];
           playCounter.textContent = `Babak ${roundIdx + 1} / ${MISI_3_DATA.length}`;
+          updateMissionHUD(livePoints, totalMatched, totalPairsAll);
           playInstruction.textContent = `${round.title} — Klik satu kartu di kiri dan pasangannya di kanan!`;
           clearFeedback();
 
@@ -2442,9 +3834,13 @@
                   if (selectedLeft === selectedRight) {
                     const matchedObj = leftItems.find(x => x.id === selectedLeft);
                     matchedIds.add(selectedLeft);
+                    totalMatched++;
+                    const delta = totalMatched === totalPairsAll ? 12 : 8;
+                    livePoints = Math.min(100, livePoints + delta);
                     selectedLeft = null;
                     selectedRight = null;
                     sfx.playCorrect();
+                    awardPointsPopup(delta, Math.max(40, livePoints - mistakes * 5), totalMatched, totalPairsAll);
                     renderMatching();
 
                     if (matchedIds.size === round.pairs.length) {
@@ -2460,7 +3856,7 @@
                       );
                       showFeedback('correct', `Semua pasangan cocok! ${matchedObj.fact}`, nextBtn);
                     } else {
-                      showFeedback('correct', `Tepat! ${matchedObj.fact}`);
+                      showFeedback('correct', `Tepat! (+${delta} poin) ${matchedObj.fact}`);
                     }
                   } else {
                     mistakes++;
@@ -2525,11 +3921,13 @@
       function runMission4() {
         let qIndex = 0;
         let correctCount = 0;
+        const ptsPerQ = 100 / MISI_4_DATA.length;
 
         function loadQuestion() {
           const q = MISI_4_DATA[qIndex];
 
           playCounter.textContent = `Soal ${qIndex + 1} / ${MISI_4_DATA.length}`;
+          updateMissionHUD(correctCount * ptsPerQ, qIndex, MISI_4_DATA.length);
           playInstruction.textContent = 'Pilih satu jawaban yang paling tepat!';
           clearFeedback();
 
@@ -2552,7 +3950,13 @@
           `;
 
           bindMcOptions(q.options, (isCorrect) => {
-            if (isCorrect) correctCount++;
+            if (isCorrect) {
+              correctCount++;
+              awardPointsPopup(ptsPerQ, correctCount * ptsPerQ, qIndex + 1, MISI_4_DATA.length);
+            } else {
+              updateMissionHUD(correctCount * ptsPerQ, qIndex + 1, MISI_4_DATA.length);
+            }
+
             const nextBtn = makeActionBtn(
               qIndex + 1 < MISI_4_DATA.length ? 'Soal Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
               'btn-primary',
@@ -2560,12 +3964,12 @@
                 sfx.playClick();
                 qIndex++;
                 if (qIndex < MISI_4_DATA.length) loadQuestion();
-                else finishMission(4, (correctCount / MISI_4_DATA.length) * 100);
+                else finishMission(4, correctCount * ptsPerQ);
               }
             );
             showFeedback(
               isCorrect ? 'correct' : 'wrong',
-              isCorrect ? q.explanation : `Kurang tepat. ${q.explanation}`,
+              isCorrect ? `${q.explanation} (+${ptsPerQ} poin)` : `Kurang tepat. ${q.explanation}`,
               nextBtn
             );
           });
@@ -2580,11 +3984,13 @@
       function runMission5() {
         let qIndex = 0;
         let correctCount = 0;
+        const ptsPerQ = 100 / MISI_5_QUESTIONS.length;
 
         function loadQuestion() {
           const q = MISI_5_QUESTIONS[qIndex];
 
           playCounter.textContent = `Pertanyaan ${qIndex + 1} / ${MISI_5_QUESTIONS.length}`;
+          updateMissionHUD(correctCount * ptsPerQ, qIndex, MISI_5_QUESTIONS.length);
           playInstruction.textContent = 'Bacalah catatan di Buku Resep Nenek dengan cermat, lalu jawab pertanyaannya!';
           clearFeedback();
 
@@ -2615,7 +4021,13 @@
           `;
 
           bindMcOptions(q.options, (isCorrect) => {
-            if (isCorrect) correctCount++;
+            if (isCorrect) {
+              correctCount++;
+              awardPointsPopup(ptsPerQ, correctCount * ptsPerQ, qIndex + 1, MISI_5_QUESTIONS.length);
+            } else {
+              updateMissionHUD(correctCount * ptsPerQ, qIndex + 1, MISI_5_QUESTIONS.length);
+            }
+
             const nextBtn = makeActionBtn(
               qIndex + 1 < MISI_5_QUESTIONS.length ? 'Pertanyaan Berikutnya ➡️' : 'Lihat Hasil Misi 🏆',
               'btn-primary',
@@ -2623,12 +4035,12 @@
                 sfx.playClick();
                 qIndex++;
                 if (qIndex < MISI_5_QUESTIONS.length) loadQuestion();
-                else finishMission(5, (correctCount / MISI_5_QUESTIONS.length) * 100);
+                else finishMission(5, correctCount * ptsPerQ);
               }
             );
             showFeedback(
               isCorrect ? 'correct' : 'wrong',
-              isCorrect ? q.explanation : `Ayo cek lagi bacaan di sebelah kiri. ${q.explanation}`,
+              isCorrect ? `${q.explanation} (+${Math.round(ptsPerQ)} poin)` : `Ayo cek lagi bacaan di sebelah kiri. ${q.explanation}`,
               nextBtn
             );
           });
@@ -2638,25 +4050,34 @@
       }
 
       /* ==========================================================
-         9. SERTIFIKAT KOKI CILIK
+         12. HASIL AKHIR & SERTIFIKAT KOKI CILIK
       ========================================================== */
       function openCertificate() {
         const total = getTotalScore();
-        document.getElementById('cert-student-name').textContent = state.studentName || 'Koki Cilik';
+        const finalGrade = getFinalGrade();
+        const displayName = getStudentDisplayName();
+
+        document.getElementById('cert-student-name').textContent = displayName;
         document.getElementById('cert-total-score').textContent = total;
+        document.getElementById('cert-final-grade').textContent = finalGrade;
 
         let predikat = '🥄 Koki Pemula';
         let seal = '🥄';
-        if (total >= 400) {
+        let motivation = `Semangat, ${displayName}! Ayo coba lagi misi yang belum maksimal agar Nilai Akhirmu makin tinggi!`;
+
+        if (finalGrade >= 80) {
           predikat = '👑 Master Koki Nusantara';
           seal = '🏆';
-        } else if (total >= 250) {
+          motivation = `Luar biasa, ${displayName}! Kamu menguasai teks prosedur, kosakata kuliner Nusantara, dan pemahaman bacaan dengan sangat gemilang!`;
+        } else if (finalGrade >= 50) {
           predikat = '🌟 Koki Hebat';
           seal = '🥇';
+          motivation = `Bagus sekali, ${displayName}! Sedikit lagi kamu akan meraih predikat Master Koki Nusantara. Terus berlatih ya!`;
         }
 
         document.getElementById('cert-predikat').textContent = predikat;
         document.getElementById('cert-seal').textContent = seal;
+        document.getElementById('cert-motivation').textContent = motivation;
 
         const breakdownEl = document.getElementById('cert-breakdown');
         breakdownEl.innerHTML = MISSIONS_META.map(m => {
